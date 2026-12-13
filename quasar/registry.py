@@ -1,10 +1,7 @@
 """The algorithm vocabulary: what can vary in a run, and what the paper reports.
 
-These constants used to live in ``dispatch/`` because that is where sweeps are
-enumerated. That made the *analysis* layer depend on the *cluster* layer for
-its vocabulary -- ``comparison.overlay`` and ``experiments.spec`` both imported
-from ``dispatch`` just to learn which behaviors exist. The knowledge is about
-the algorithm, not about SLURM, so it belongs here.
+The knowledge is about the algorithm, not about how sweeps are run, so it lives
+in the package rather than with the cluster scripts.
 
 Two groups of names live in this module:
 
@@ -17,7 +14,7 @@ Two groups of names live in this module:
 A behavior string is content-addressed into the ``run_id`` of every completed
 run, so a value may be added but never renamed once runs exist under it. That
 is why ``"amogh"`` survives alongside ``"pac"``: it is the label the 2026-06
-sweep ran under, and ~26 archived bundles hash it (ADR 0007).
+sweep ran under, and ~26 archived bundles hash it.
 """
 
 from __future__ import annotations
@@ -35,8 +32,7 @@ BEHAVIORS: tuple[str, ...] = ("uniform", "eps_greedy")
 #: ``algo.behavior`` value routing a config to the staged-PAC baseline learner.
 PAC_BEHAVIOR = "pac"
 
-#: The label the 2026-06 paper-reproduction sweep ran under, before the
-#: rename in ADR 0007. Its completed run_ids hash this string, so it stays
+#: The label an earlier sweep ran the baseline under. Its completed run_ids hash this string, so it stays
 #: readable forever; new configs must use :data:`PAC_BEHAVIOR`.
 LEGACY_PAC_BEHAVIOR = "amogh"
 
@@ -57,7 +53,7 @@ STEP_SIZES: list[dict] = [
     {"type": "constant", "value": 0.3},
 ]
 
-#: When the Eq.-4 update is applied -- see CONTEXT.md, "Update ordering".
+#: When the Eq.-4 update is applied.
 UPDATE_ORDERINGS: tuple[str, ...] = ("forward", "backward_replay")
 
 #: Exploration floor for the ``eps_greedy`` behavior.

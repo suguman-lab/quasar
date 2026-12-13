@@ -8,13 +8,14 @@ results_no_true_error/*
 # archive, produced by scripts/export_results.py and tracked on purpose (~2 MB).
 
 # Benchmark MDPs: commit the provenance-pinned .jani sources; ignore generated metadata
-mdp_models/*.csv
-!mdp_models/*.jani
+models/sources/*.csv
+!models/sources/*.jani
 
 # Q-learning experiment infrastructure
-# The Storm-built benchmark models under mdps/ are committed, so nothing downstream
-# needs stormpy. Only the legacy pre-Storm builds are ignored.
-mdps/tier*/
+# The Storm-built benchmark models under models/built/ are committed, so nothing
+# downstream needs stormpy.
+mdps/
+docs/
 runs/
 
 # Python

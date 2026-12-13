@@ -18,7 +18,7 @@ from mdp import MDP
 from mdp_simulator import MDPSimulator
 
 from quasar.run_bundle import RunBundle, is_run_complete, load_visits
-from ground_truth.value_iteration import compute_q_star, compute_v_star
+from quasar.value_iteration import compute_q_star, compute_v_star
 from quasar import runner
 from quasar.config import AlgoConfig, ExperimentConfig, MDPRef, RunConfig, StepSizeConfig
 from quasar.learner import run_quasar

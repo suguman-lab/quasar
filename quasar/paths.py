@@ -1,6 +1,6 @@
-"""Filesystem layout for runs/ and mdps/, with environment overrides.
+"""Filesystem layout for runs/ and models/built/, with environment overrides.
 
-Deliberately dependency-free (stdlib only) so analysis / notebook code can
+Deliberately dependency-free (stdlib only) so analysis code can
 resolve run folders WITHOUT importing the simulation stack (mdp_simulator et
 al.). The defaults are REPO_ROOT-relative for local dev; on the cluster the
 dispatcher sets QUASAR_RUNS_ROOT / QUASAR_MDP_ROOT to persistent project storage
@@ -27,7 +27,7 @@ def runs_dir() -> Path:
 def mdps_dir() -> Path:
     """Root for generated MDP artifacts (override: QUASAR_MDP_ROOT)."""
     override = os.environ.get("QUASAR_MDP_ROOT")
-    return Path(override) if override else REPO_ROOT / "mdps"
+    return Path(override) if override else REPO_ROOT / "models" / "built"
 
 
 def resolve_run_path(run_id: str) -> Path | None:

@@ -1,6 +1,6 @@
-"""The committed ``mdps/`` tree against what the paper states and an independent solver.
+"""The committed ``models/built/`` tree against what the paper states and an independent solver.
 
-Storm produced these files (``python -m generators.build``). The tests below read only
+Storm produced these files (``python -m quasar.build``). The tests below read only
 the files, so they run without stormpy; ``test_rebuild_matches_committed`` re-runs Storm
 when it is installed.
 """
@@ -10,13 +10,12 @@ import json
 import numpy as np
 import pytest
 
-from generators.mec_detector import find_non_terminal_mecs
-from ground_truth.value_iteration import compute_q_star, compute_v_star
+from quasar.value_iteration import compute_q_star, compute_v_star
 from quasar.benchmarks import DAGGERED, SMALL_MODELS, TABLE1_ORDER, collapsed_id, training_id
 from quasar.mdp_io import load_ground_truth, load_mdp
 from quasar.paths import REPO_ROOT
 
-MDPS = REPO_ROOT / "mdps"
+MDPS = REPO_ROOT / "models" / "built"
 
 #: Non-terminal MECs per model, by Storm's decomposition. All are single states.
 N_MECS = {
@@ -66,18 +65,14 @@ def test_quotient_is_mec_free_and_keeps_the_value(name):
 
 
 @pytest.mark.parametrize("mdp_id", [training_id(n) for n in TABLE1_ORDER] + WITH_MECS)
-def test_in_house_solver_and_detector_agree_with_storm(mdp_id):
-    """Value iteration and the MEC detector in this repo share no code with Storm."""
+def test_in_house_value_iteration_agrees_with_storm(mdp_id):
+    """The value iteration in this repo shares no code with Storm."""
     mdp, states, actions = load_mdp(MDPS / mdp_id)
     q_storm, v_storm = load_ground_truth(MDPS / mdp_id)
 
     v = compute_v_star(compute_q_star(mdp), mdp)
     ours = np.array([v[s] for s in states])
     assert np.max(np.abs(ours - v_storm)) < 1e-6
-
-    sinks = mdp.terminal_zero_states
-    found = [C for C, _ in find_non_terminal_mecs(mdp) if not (len(C) == 1 and set(C) <= sinks)]
-    assert len(found) == _config(mdp_id)["n_nonterminal_mecs"]
 
 
 @pytest.mark.parametrize("mdp_id", [training_id(n) for n in TABLE1_ORDER])
@@ -97,7 +92,7 @@ def test_stored_q_star_is_a_bellman_fixed_point(mdp_id):
 
 def test_rebuild_matches_committed(tmp_path, monkeypatch):
     pytest.importorskip("stormpy")
-    from generators.build import build_from_storm
+    from quasar.build import build_from_storm
 
     monkeypatch.setenv("QUASAR_MDP_ROOT", str(tmp_path))
     for name in ("ij.3", "pacman", "ec_toy"):

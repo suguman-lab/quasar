@@ -2,9 +2,9 @@
 
 ``runs/<nickname>_<run_id>/`` holds everything one run produced:
 
-    config.json         the RunConfig that content-addresses the run (ADR 0003)
+    config.json         the RunConfig that content-addresses the run
     summary.json        headline outcome; written LAST, so existence == complete
-    checkpoints.npz     t / Q / N / wall arrays (see KEY_*; ADR 0002)
+    checkpoints.npz     t / Q / N / wall arrays (see KEY_*)
     metrics.parquet     per-checkpoint derived metrics
     trajectory.parquet  opt-in per-step log (--raw-trajectory; legacy runs only)
 
@@ -18,10 +18,8 @@ the index-ordering invariant, and the coverage fallback stay implementation.
 The npz key names are module constants: the one writer (``quasar.runner``) and
 this one reader import the same names, so the checkpoint schema cannot drift.
 
-ADR 0002 named ``analysis/visits.py::load_visits`` as the single coverage
-helper; that helper now lives here (behind the bundle's ``N`` property). Same
-rule, one module earlier in the import graph so the runner can share the
-schema constants without importing analysis code.
+The visit counts are read through the bundle's ``N`` property, so the runner
+and the analysis code share one schema.
 """
 
 from __future__ import annotations
@@ -48,7 +46,7 @@ TRAJECTORY_FILE = "trajectory.parquet"
 
 KEY_T = "t"  # (n_ckpt,) int64 sample counts
 KEY_Q = "Q"  # (n_ckpt, |S|, |A|) float64, NaN for never-defined (s, a)
-KEY_N = "N"  # (n_ckpt, |S|, |A|) int64 cumulative visit counts (ADR 0002)
+KEY_N = "N"  # (n_ckpt, |S|, |A|) int64 cumulative visit counts
 KEY_WALL = "wall"  # (n_ckpt,) float64 wall-clock seconds; absent on old runs
 
 
@@ -201,7 +199,7 @@ class RunBundle:
         return pd.read_parquet(path)
 
 
-# --- coverage loading (ADR 0002), shared by RunBundle.N and tests -----------
+# --- coverage loading, shared by RunBundle.N and tests -----------
 
 
 def load_visits(

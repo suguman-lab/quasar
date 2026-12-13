@@ -1,7 +1,7 @@
-"""On-disk MDP format: save / load to mdps/{mdp_id}/.
+"""On-disk MDP format: save / load to models/built/{mdp_id}/.
 
 Each MDP is stored as:
-  mdps/{mdp_id}/
+  models/built/{mdp_id}/
     config.json       generation parameters; not used at load time
     index.json        {states, actions, initial_state, goal_states}
     transitions.npz   COO: src_idx, act_idx, dst_idx, prob
@@ -34,10 +34,10 @@ def save_mdp(
     """Persist an MDP + its precomputed Q*, V* to `out_dir`.
 
     `terminal_zero_states` (optional): the absorbing non-goal *zero sinks*
-    (CONTEXT.md) -- non-goal states whose every action self-loops w.p. 1.
+    -- non-goal states whose every action self-loops w.p. 1.
     Recorded in index.json so the learner ends an episode on entering one
     (mirroring goal states). Omitted/empty for ordinary MDPs; defaults to `[]`
-    on load, so existing on-disk MDPs are unaffected (ADR 0005).
+    on load, so existing on-disk MDPs are unaffected.
 
     Returns (state_index, action_index) so callers can construct matching
     representations of Q-tables.
@@ -138,7 +138,7 @@ def load_mdp(mdp_dir: Path) -> Tuple[MDP, List, List]:
 
     # Attach the zero-sink set to the loaded object (the friend's `env/mdp.py`
     # has no such field, so it lives only on instances QUASAR reconstructs). The
-    # learner reads it via getattr with an empty-set default (ADR 0005).
+    # learner reads it via getattr with an empty-set default.
     mdp.terminal_zero_states = terminal_zero_states
 
     return mdp, states, actions

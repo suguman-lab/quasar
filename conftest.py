@@ -2,7 +2,7 @@
 
 Tests do `from mdp import MDP` / `from mdp_simulator import MDPSimulator`
 directly, so put the pinned benchmark env (`env/` submodule) on sys.path before
-collection. Mirrors the per-package shim in quasar/generators/ground_truth/etc.
+collection. Mirrors the shim in quasar/__init__.py.
 """
 import sys
 from pathlib import Path

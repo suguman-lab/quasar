@@ -48,8 +48,8 @@ class AlgoConfig:
     # When the Eq.-4 update is applied. "forward": online, per step (the
     # original algorithm). "backward_replay": the episode is buffered and the
     # identical updates are applied in reverse chronological order at episode
-    # end -- same fixed points, different propagation schedule (see CONTEXT.md
-    # "Update ordering"). Omitted from canonical JSON at the "forward" default
+    # end -- same fixed points, different propagation schedule.
+    # Omitted from canonical JSON at the "forward" default
     # so pre-existing run_ids are unchanged.
     update_ordering: str = "forward"
 
@@ -74,20 +74,14 @@ class ExperimentConfig:
     # passed the s0 bar, so both crossings are recoverable post-hoc from one run.
     # An output-changing knob (it moves the stop point), so it is content-addressed
     # in run_id -- but omitted from the canonical JSON at its "v_error_s0" default,
-    # so every pre-existing run keeps its run_id (ADR 0003).
+    # so every pre-existing run keeps its run_id.
     convergence_metric: str = "v_error_s0"
-    # Window factor W of the ground-truth-free rule (convergence_metric ==
-    # "q_change"): stop at a checkpoint t once the table moved by less than
-    # convergence_eps since the checkpoint at t/W, no pair was first visited in
-    # between, and some pair had already been updated at t/W. Only meaningful for
-    # "q_change", so it is omitted from the canonical JSON otherwise.
-    convergence_window: int = 10
     # Optional wall-clock budget (seconds). When set, the learner stops once this
     # much wall-time has elapsed -- a *scientific* stopping rule (the run ends
     # earlier, producing a different result), so it is content-addressed (in
     # run_id) and three time-budget variants of the same config fork distinct
     # run_ids. Distinct from the SLURM --time ceiling, which is a pure safety
-    # kill and stays out of the hash (see ADR 0004). Omitted from canonical JSON
+    # kill and stays out of the hash. Omitted from canonical JSON
     # when None so legacy run_ids are unchanged.
     max_wall_seconds: Optional[float] = None
 
@@ -115,7 +109,7 @@ class RunConfig:
         return cls(
             # ``tier`` was dropped from MDPRef when the tier taxonomy was
             # removed; archived configs still carry it, so it is read and
-            # discarded rather than rejected (ADR 0003).
+            # discarded rather than rejected.
             mdp=MDPRef(id=d["mdp"]["id"]),
             algo=AlgoConfig(
                 behavior=d["algo"]["behavior"],
@@ -169,8 +163,6 @@ class RunConfig:
         # run_id -- which is correct, the scientific output differs.
         if self.experiment.convergence_metric == "v_error_s0":
             exp.pop("convergence_metric", None)
-        if self.experiment.convergence_metric != "q_change":
-            exp.pop("convergence_window", None)
         return d
 
     def run_id(self) -> str:
@@ -217,9 +209,9 @@ class RunConfig:
             raise ValueError("convergence_eps must be > 0 when set")
         if self.experiment.convergence_patience < 1:
             raise ValueError("convergence_patience must be >= 1")
-        if self.experiment.convergence_metric not in ("v_error_s0", "q_error_max", "q_change"):
+        if self.experiment.convergence_metric not in ("v_error_s0", "q_error_max"):
             raise ValueError(
-                "convergence_metric must be 'v_error_s0', 'q_error_max' or 'q_change', "
+                "convergence_metric must be 'v_error_s0' or 'q_error_max', "
                 f"got {self.experiment.convergence_metric!r}"
             )
         if (

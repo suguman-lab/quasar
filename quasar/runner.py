@@ -31,7 +31,7 @@ from typing import List
 import numpy as np
 
 from mdp_simulator import MDPSimulator
-from analysis.metrics import (
+from quasar.metrics import (
     compute_metrics,
     samples_to_converge,
     samples_to_threshold,
@@ -43,7 +43,7 @@ from quasar.mdp_io import load_ground_truth, load_mdp
 from quasar.nicknames import nicknamed_run_id
 from quasar.qtable import QIndex
 
-# Path resolution lives in the dependency-free quasar.paths so analysis/notebook
+# Path resolution lives in the dependency-free quasar.paths so analysis
 # code can resolve run folders without importing the simulation stack. Re-export
 # here for backward compatibility (existing `from quasar.runner import ...`).
 from quasar.paths import mdps_dir, resolve_run_path, runs_dir
@@ -173,7 +173,7 @@ def _write_checkpoints(
     `N` is the per-checkpoint visit-count tensor (same (n_ckpt, |S|, |A|) shape as
     `Q`): N[k, i, j] is how many times pair (state_index[i], action_index[j]) had
     been sampled by checkpoint t[k]. It supersedes the per-step trajectory as the
-    coverage source for downstream analysis (see quasar.run_bundle / ADR 0002).
+    coverage source for downstream analysis (see quasar.run_bundle).
 
     `wall` (optional, shape (n_ckpt,)) is the wall-clock seconds elapsed at each
     checkpoint -- empty for runs predating wall-time stamping.
@@ -219,9 +219,6 @@ def _build_should_stop(
     patience = config.experiment.convergence_patience
     state = {"count": 0}
 
-    if config.experiment.convergence_metric == "q_change":
-        return _build_change_rule(eps, config.experiment.convergence_window)
-
     if config.experiment.convergence_metric == "q_error_max":
         a_to_j = {a: j for j, a in enumerate(action_index)}
         # Precompute Q*(s,a) for every topology pair once, keyed identically to the
@@ -258,39 +255,6 @@ def _build_should_stop(
     return should_stop
 
 
-def _build_change_rule(delta: float, window: int):
-    """Stopping rule that never looks at the true values.
-
-    Stop at checkpoint t when, against the last checkpoint at or before t/window:
-    (1) no table entry moved by delta or more, (2) no pair was visited for the
-    first time, and (3) some pair had already been updated there. Without (3) the
-    all-zero initial table counts as "unchanged" and backward replay, which only
-    updates when an episode ends, would stop before its first update. The same
-    rule is replayed offline by analysis.stopping_rules (rule D).
-    """
-    history: list = []  # (t, table, visited pairs) per checkpoint still inside a window
-
-    def should_stop(t: int, Q: dict, N: dict) -> bool:
-        # The table can gain keys as states are discovered, so compare by key; a
-        # pair absent from an older snapshot still had its initial value 0 there.
-        table = dict(Q)
-        visited = {k for k, n in N.items() if n > 0}
-        past = [h for h in history if h[0] <= t / window]
-        history.append((t, table, visited))
-        if not past:
-            return False
-        del history[: len(past) - 1]  # older checkpoints can never be a window start again
-        _, old_table, old_visited = past[-1]
-        return bool(
-            old_visited
-            and visited <= old_visited
-            and max(abs(v - old_table.get(k, 0.0)) for k, v in table.items()) < delta
-        )
-
-    should_stop.needs_counts = True
-    return should_stop
-
-
 def _compute_summary_and_metrics(
     *,
     config: RunConfig,
@@ -307,11 +271,11 @@ def _compute_summary_and_metrics(
     started_at: str,
 ):
     """Compute the one-row summary, delegating the per-checkpoint metrics to the
-    single definition in :func:`analysis.metrics.compute_metrics`.
+    single definition in :func:`quasar.metrics.compute_metrics`.
 
     The runner used to inline its own metric loop; it now consumes the same
     array-based metrics module as the post-hoc recompute path
-    (:func:`analysis.metrics.load_and_compute`), so live and recomputed metrics
+    (:func:`quasar.metrics.load_and_compute`), so live and recomputed metrics
     are identical by construction.
     """
     metrics_rows = compute_metrics(
@@ -365,7 +329,7 @@ def _compute_summary_and_metrics(
         "total_samples": int(result["total_samples"]),
         "total_episodes": int(result["total_episodes"]),
         "goal_hits": int(result["goal_hits"]),
-        # Episodes that ended in an absorbing zero sink (ADR 0005). Non-zero only
+        # Episodes that ended in an absorbing zero sink. Non-zero only
         # for collapsed/sink-marked MDPs; goal_hits + sink_hits + truncations =
         # total_episodes. Defaults to 0 for results predating the sink counter.
         "sink_hits": int(result.get("sink_hits", 0)),
@@ -386,7 +350,7 @@ def _compute_summary_and_metrics(
         "converged": s_to_converge >= 0,
         "samples_to_converge": s_to_converge,
         "early_stopped": bool(result["early_stopped"]),
-        # Wall-clock budget (scientific stopping rule, see ADR 0004). max_wall
+        # Wall-clock budget (scientific stopping rule). max_wall
         # _seconds is the configured cap (null unless set); stop_reason is why the
         # run ended ("converged" | "walltime" | "max_samples"); wall_stopped is
         # True iff the wall budget bound. When stop_reason == "converged",

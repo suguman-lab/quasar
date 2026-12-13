@@ -2,8 +2,8 @@
 
 import pytest
 from mdp import MDP
-from ground_truth.value_iteration import compute_q_star, compute_v_star
-from ground_truth.policy_evaluation import compute_v_pi
+from quasar.value_iteration import compute_q_star, compute_v_star
+from quasar.policy_evaluation import compute_v_pi
 
 
 def _two_state_mdp(p: float) -> MDP:

@@ -7,27 +7,26 @@ name = "quasar"
 version = "0.1.0"
 description = "QUASAR — Q-learning Under Almost-Sure Asymptotics for Reachability"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "numpy",
     "pandas",
     "pyarrow",
     "matplotlib",
-    "seaborn",  # analysis.plotstyle uses its 'mako' colormap
+    "seaborn",  # quasar.plotstyle uses its 'mako' colormap
     "networkx",
-    "scipy",  # exact policy evaluation in analysis.greedy_values
-    "tqdm",  # imported by the env submodule's JANI converter via generators.build
+    "scipy",  # exact policy evaluation in quasar.greedy_values
+    "tqdm",  # imported by the env submodule's JANI converter via quasar.build
 ]
 
 [project.optional-dependencies]
 # Test deps: `pip install -e ".[test]"`.
 test = [
     "pytest",
-    "stormpy>=2.0",  # end components come from Storm (generators.mec_detector)
+    "stormpy>=2.0",  # lets the tests rebuild a model and compare it with the committed one
 ]
-# Rebuilding mdps/ from the JANI sources (`python -m generators.build`) and any
-# end-component decomposition need Storm; the built models are committed, so
-# training and the figures do not. stormpy has wheels for Python >= 3.11.
+# Rebuilding models/built/ from the sources (`python -m quasar.build`) needs Storm;
+# the built models are committed, so training and the figures do not. stormpy has wheels for Python >= 3.11.
 build = [
     "stormpy>=2.0",
 ]
@@ -35,7 +34,7 @@ build = [
 # The user-authored packages. The upstream benchmark code is NOT packaged here — it
 # lives in the pinned `env/` git submodule and is put on sys.path at import time
 # (see each package's __init__.py and conftest.py).
-packages = ["quasar", "generators", "ground_truth", "analysis", "experiments"]
+packages = ["quasar"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

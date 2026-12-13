@@ -6,7 +6,7 @@ conventions (per-MDP stats, the head-to-head overlay, and the reviewer
 artifact), which is how `firewire_abst_v1`, `tier3_firewire_abst_v1`, and
 `firewire` all came to mean the same model.
 
-An ``mdp_id`` is the directory name under ``mdps/`` and the ``mdp.id`` field of
+An ``mdp_id`` is the directory name under ``models/built/`` and the ``mdp.id`` field of
 a :class:`~quasar.config.RunConfig`. It is now the paper name verbatim --
 ``ij.3``, ``rabin.3``, ``csma`` -- so a reader never has to translate.
 
@@ -15,7 +15,7 @@ MEC-quotient variants
 Three benchmarks (the *daggered* set: ``philosophers.3``, ``pacman``,
 ``zeroconf``) contain non-terminal end components, by Storm's decomposition, and
 therefore violate Assumption 1 in their original form. QUASAR trains on their MEC-quotient variant, ``<name>__collapsed``,
-produced by :mod:`generators.collapse`. The staged-PAC baseline always runs the
+produced by :mod:`quasar.quotient`. The staged-PAC baseline always runs the
 original, because it collapses MECs internally. :func:`training_id` encodes
 that protocol so no caller has to remember it.
 
@@ -30,7 +30,7 @@ from __future__ import annotations
 
 from typing import Dict, List, Optional
 
-#: Paper name -> the JANI source file in ``mdp_models/``.
+#: Paper name -> the JANI source file in ``models/sources/``.
 #: Row order of Table 1 in the paper is the insertion order of this mapping.
 BENCHMARKS: Dict[str, str] = {
     "ij.3": "ij.3.v1.jani",
@@ -57,7 +57,7 @@ PROPERTIES: Dict[str, str] = {
     "csma": "some_before",
 }
 
-#: Hand-written PRISM models under ``mdp_models/small/``, each with a label
+#: Hand-written PRISM models under ``models/sources/small/``, each with a label
 #: ``"target"``. Not part of Table 1. ``ec_toy`` is the appendix example on which
 #: QUASAR overestimates because Assumption 1 fails.
 SMALL_MODELS: tuple[str, ...] = ("ec_toy",)
@@ -78,7 +78,7 @@ FIGURE_ORDER: List[str] = [
 #: philosophers.3; csma's only candidate is a zero sink, which is terminal.)
 DAGGERED: tuple[str, ...] = ("philosophers.3", "pacman", "zeroconf")
 
-#: Suffix marking a MEC-quotient variant (see :mod:`generators.collapse`).
+#: Suffix marking a MEC-quotient variant (see :mod:`quasar.quotient`).
 COLLAPSED_SUFFIX = "__collapsed"
 
 #: Sample budget for a benchmark run, unless a config overrides it.
@@ -119,7 +119,7 @@ def training_id(name: str) -> str:
 
 
 def jani_filename(name: str) -> str:
-    """The JANI source under ``mdp_models/`` for a benchmark."""
+    """The JANI source under ``models/sources/`` for a benchmark."""
     return BENCHMARKS[base_name(name)]
 
 

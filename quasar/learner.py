@@ -9,7 +9,7 @@ with the SSP/reachability formulation:
   - Episode terminates when s' in T; target = r (no bootstrap).
   - Q(s, a) for s in T is pinned to 1 (boundary condition; never updated).
   - Episode also terminates when s' is a *zero sink* (an absorbing non-goal
-    state, CONTEXT.md / ADR 0005): the bootstrap target is already 0 there (a
+    state): the bootstrap target is already 0 there (a
     self-loop's Q sits at its 0 fixed point), so this changes sampling only --
     not values -- ending the episode instead of wandering H steps in the sink.
     The sink set is a structural property of the stored MDP
@@ -182,7 +182,7 @@ def run_quasar(
     rng = np.random.default_rng(config.experiment.seed)
     mdp: MDP = simulator.gt_mdp
     goals = mdp.goal_states
-    # Zero sinks: absorbing non-goal states the episode ends on (ADR 0005). A
+    # Zero sinks: absorbing non-goal states the episode ends on. A
     # structural property of the stored MDP, attached by quasar.mdp_io.load_mdp;
     # MDPs built directly (tests, comparison adapters) simply have none.
     sinks = getattr(mdp, "terminal_zero_states", None) or set()
@@ -314,11 +314,7 @@ def run_quasar(
                 snapshots.append((next_cp, copy.copy(Q)))
                 snapshots_N.append((next_cp, copy.copy(N)))
                 snapshots_wall.append(time.perf_counter() - start)
-                if should_stop is not None and (
-                    should_stop(next_cp, Q, N)
-                    if getattr(should_stop, "needs_counts", False)
-                    else should_stop(next_cp, Q)
-                ):
+                if should_stop is not None and should_stop(next_cp, Q):
                     early_stopped = True
                 cp_idx += 1
                 next_cp = (

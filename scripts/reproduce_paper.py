@@ -3,15 +3,15 @@
     python scripts/reproduce_paper.py            # writes results/figures/ and prints Table 1
 
 Reads only the committed measurements under ``results/`` and the committed models under
-``mdps/``; runs no learner. Steps:
+``models/built/``; runs no learner. Steps:
 
   1. the benchmark structure (sizes, goal depth, V*(s0), end components);
   2. a cross-check that V*(s0) from the models equals what every run recorded;
   3. the inventory of runs and how each one stopped;
-  4. Figure 1 (value at the initial state vs samples) and the two per-seed grids;
+  4. every figure panel of the paper (main figure, per-seed grids, runs without the quotient);
   5. Table 1 (final error and samples to a sustained error below 1e-2).
 
-To produce new measurements instead, see ``examples/quickstart.py`` for one run and
+To produce new measurements instead, see ``scripts/quickstart.py`` for one run and
 ``quasar/runner.py`` for the run format.
 """
 
@@ -29,9 +29,9 @@ matplotlib.use("Agg")
 
 import pandas as pd  # noqa: E402
 
-from analysis import report  # noqa: E402
-from analysis.plotstyle import use_magazine_style  # noqa: E402
-from analysis.results import load_curves, manifest, v_star_s0  # noqa: E402
+from quasar import figures, report  # noqa: E402
+from quasar.plotstyle import use_magazine_style  # noqa: E402
+from quasar.results import load_curves, manifest, v_star_s0  # noqa: E402
 
 FIG_DIR = REPO_ROOT / "results" / "figures"
 TOL = 1e-9
@@ -61,18 +61,7 @@ def main() -> int:
     _show("How the runs stopped", pd.crosstab(man["algorithm"], man["stop_reason"]).reset_index())
 
     curves = load_curves()
-    figures = {
-        "fig1_value_at_s0.pdf": report.convergence_grid(curves),
-        "fig_per_seed_value.pdf": report.per_seed_grid(
-            report.value_curves(curves, from_model), "v_s0", ylabel=r"$V_t(s_0)$", hline=from_model
-        ),
-        "fig_per_seed_q_error.pdf": report.per_seed_grid(
-            curves, "q_error_max", ylabel=r"$\|Q_t - Q^*\|_\infty$", logy=True
-        ),
-    }
-    for name, fig in figures.items():
-        fig.savefig(FIG_DIR / name, bbox_inches="tight")
-        print(f"wrote {FIG_DIR / name}")
+    figures.main([])  # every panel of the paper's figures -> results/figures/
 
     _show("Table 1: head to head", report.head_to_head(curves, man))
     return 0

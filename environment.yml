@@ -17,14 +17,14 @@ name: ltl-reachability
 channels:
   - conda-forge
 dependencies:
-  - python>=3.10
+  - python>=3.11
   - numpy
   - pandas
   - pyarrow      # parquet I/O for trajectories / metrics / index
   - matplotlib
   - networkx
-  - scipy        # exact policy evaluation (analysis.greedy_values)
-  - seaborn      # analysis.plotstyle colormap
+  - scipy        # exact policy evaluation (quasar.greedy_values)
+  - seaborn      # quasar.plotstyle colormap
   - tqdm         # required by env/ submodule's convert_jani_to_mdp (tier-3 generator)
   - psutil       # peak-RSS / resource tracking in comparison/resources.py
   - pip

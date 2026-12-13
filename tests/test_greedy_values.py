@@ -1,10 +1,10 @@
-"""Exact greedy-policy evaluation (analysis.greedy_values).
+"""Exact greedy-policy evaluation (quasar.greedy_values).
 
 (a) an optimal policy built from argmax Q* evaluates to V* on every benchmark;
 (b) hand-built MDPs with closed-form answers, including the tied self-loop trap
     that makes plain argmax Q* fail on philosophers.3;
 (c) no policy beats V* anywhere.
-Plus a cross-check against the iterative ground_truth.policy_evaluation.
+Plus a cross-check against the iterative quasar.policy_evaluation.
 """
 
 import json
@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from analysis.greedy_values import (
+from quasar.greedy_values import (
     _first_pair,
     evaluate_policy,
     greedy_ties,
@@ -253,7 +253,7 @@ def test_no_policy_beats_v_star(bench):
 @needs_runs
 @pytest.mark.parametrize("bench", ["ij.3", "pacman", "csma"])
 def test_matches_iterative_policy_evaluation(bench):
-    from ground_truth.policy_evaluation import compute_v_pi
+    from quasar.policy_evaluation import compute_v_pi
     from quasar.mdp_io import load_mdp
 
     m = load_model(TRAINED[bench])
