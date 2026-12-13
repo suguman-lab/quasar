@@ -16,7 +16,7 @@ models/sources/*.csv
 # downstream needs stormpy.
 mdps/
 docs/
-runs/
+/runs/
 
 # Python
 __pycache__/
