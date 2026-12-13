@@ -109,24 +109,26 @@ def plot(df: pd.DataFrame, path: Path) -> None:
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    from analysis.plotstyle import PALETTE, use_magazine_style
+    from analysis.plotstyle import PALETTE, serif_title, use_magazine_style
 
     use_magazine_style()
-    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.6), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.6), sharey=True, facecolor="white")
     titles = {"ec_toy": "With the end component", "ec_toy__collapsed": "MEC quotient"}
     for ax, model in zip(axes, MODELS):
         g = df[df.model == model]
         for _, run in g.groupby("seed"):
-            ax.plot(run.samples, run.V_t, color=PALETTE[0], lw=0.9, alpha=0.75)
-        ax.axhline(0.5, color=PALETTE[6], lw=1.0, ls="--")
+            ax.plot(run.samples, run.V_t, color=PALETTE[2], lw=0.9, alpha=0.75)  # QUASAR-BR colour of the paper
+        ax.axhline(0.5, color=PALETTE[6], lw=1.0, ls=":")
+        ax.set_facecolor("white")
+        ax.grid(True, which="major", alpha=0.25)
         ax.set_xscale("log")
         ax.set_xlabel("samples")
-        ax.set_title(titles[model], fontsize=9)
+        serif_title(ax, titles[model])
         ax.set_ylim(-0.03, 1.05)
     axes[0].set_ylabel(r"$V_t(s)$")
     axes[1].text(0.98, 0.56, r"$V^*(s)=\frac{1}{2}$", transform=axes[1].transAxes, ha="right", fontsize=8)
     fig.tight_layout()
-    fig.savefig(path, bbox_inches="tight")
+    fig.savefig(path, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
 
