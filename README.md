@@ -113,7 +113,8 @@ Every file, and what it does.
 | `storm.py` | the only module that imports `stormpy`: build a model, cut it to the episode model, `V*`, maximal end components |
 | `quotient.py` | the MEC quotient, given Storm's end components |
 | `build.py` | the driver: write `mdps/<id>/` and, where needed, `mdps/<id>__collapsed/` |
-| `mec_detector.py` · `collapse.py` · `jani.py` | the earlier in-house detector, quotient and JANI converter, kept as a cross-check against Storm |
+| `mec_detector.py` | end components of a simulator `MDP`; a thin wrapper over Storm's decomposition, no algorithm of its own |
+| `collapse.py` · `jani.py` | the earlier in-house quotient and JANI converter, kept as a cross-check against Storm |
 
 ### `ground_truth/` — exact answers to compare against · 217 L
 

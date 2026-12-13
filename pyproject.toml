@@ -23,9 +23,11 @@ dependencies = [
 # Test deps: `pip install -e ".[test]"`.
 test = [
     "pytest",
+    "stormpy>=2.0",  # end components come from Storm (generators.mec_detector)
 ]
-# Rebuilding mdps/ from the JANI sources (`python -m generators.build`). Only this
-# needs Storm; the built models are committed.
+# Rebuilding mdps/ from the JANI sources (`python -m generators.build`) and any
+# end-component decomposition need Storm; the built models are committed, so
+# training and the figures do not. stormpy has wheels for Python >= 3.11.
 build = [
     "stormpy>=2.0",
 ]

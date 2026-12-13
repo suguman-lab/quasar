@@ -12,89 +12,17 @@ that (i) JANI benchmarks can be filtered, (ii) the Tier-2 synthetic
 generator can be property-tested, (iii) Tier-4 MEC-bearing MDPs can be
 constructed with intentional MECs that are then verified to be present.
 
-Algorithm: standard Baier-Katoen MEC computation (Principles of Model
-Checking, Algorithm 47). Iteratively computes SCCs of the action-restricted
-graph, splits SCCs whose states lack any "stay-in-SCC" action.
+The decomposition itself is Storm's (``generators.storm.end_components``); this
+module only translates between the simulator's ``MDP`` objects and Storm, so
+there is no second implementation of the algorithm to keep in agreement with it.
+Calling it needs the ``build`` extra (stormpy).
 """
 
 from __future__ import annotations
 
-from collections import defaultdict
-from typing import Dict, Hashable, Iterable, List, Set, Tuple, FrozenSet
+from typing import Dict, Hashable, Iterable, List, Tuple, FrozenSet
 
 from mdp import MDP
-
-
-def _tarjan_sccs(
-    nodes: Iterable[Hashable], edges: Dict[Hashable, Set[Hashable]]
-) -> List[Set[Hashable]]:
-    """Tarjan's SCC algorithm. Returns list of SCCs as sets of nodes."""
-    index_counter = [0]
-    stack: List[Hashable] = []
-    on_stack: Dict[Hashable, bool] = {}
-    index: Dict[Hashable, int] = {}
-    lowlink: Dict[Hashable, int] = {}
-    sccs: List[Set[Hashable]] = []
-
-    def strongconnect(v: Hashable) -> None:
-        index[v] = index_counter[0]
-        lowlink[v] = index_counter[0]
-        index_counter[0] += 1
-        stack.append(v)
-        on_stack[v] = True
-
-        for w in edges.get(v, ()):
-            if w not in index:
-                strongconnect(w)
-                lowlink[v] = min(lowlink[v], lowlink[w])
-            elif on_stack.get(w, False):
-                lowlink[v] = min(lowlink[v], index[w])
-
-        if lowlink[v] == index[v]:
-            scc: Set[Hashable] = set()
-            while True:
-                w = stack.pop()
-                on_stack[w] = False
-                scc.add(w)
-                if w == v:
-                    break
-            sccs.append(scc)
-
-    import sys
-
-    old_limit = sys.getrecursionlimit()
-    try:
-        sys.setrecursionlimit(max(old_limit, 10_000 + len(list(nodes))))
-        for v in nodes:
-            if v not in index:
-                strongconnect(v)
-    finally:
-        sys.setrecursionlimit(old_limit)
-    return sccs
-
-
-def _stay_actions(
-    mdp: MDP, s: Hashable, C: Set[Hashable]
-) -> List[Hashable]:
-    """Actions at s whose support is contained in C."""
-    out = []
-    for a in mdp.topology[s]:
-        succs = set(mdp.transition_probabilities[(s, a)].keys())
-        if succs.issubset(C):
-            out.append(a)
-    return out
-
-
-def _action_restricted_edges(
-    mdp: MDP, C: Set[Hashable]
-) -> Dict[Hashable, Set[Hashable]]:
-    """For each s in C, edges to successors reachable via actions that stay in C."""
-    edges: Dict[Hashable, Set[Hashable]] = defaultdict(set)
-    for s in C:
-        for a in _stay_actions(mdp, s, C):
-            for s_next in mdp.transition_probabilities[(s, a)]:
-                edges[s].add(s_next)
-    return edges
 
 
 def find_mecs(
@@ -111,41 +39,25 @@ def find_mecs(
     Includes terminal MECs (those intersecting goal_states). Use
     `find_non_terminal_mecs` to filter.
     """
-    mecs: List[Tuple[FrozenSet[Hashable], Dict[Hashable, List[Hashable]]]] = []
-    worklist: List[Set[Hashable]] = [set(mdp.states if within is None else within)]
+    from generators import storm  # lazy: only this call needs stormpy
 
-    while worklist:
-        C = worklist.pop()
-        if not C:
-            continue
-        edges = _action_restricted_edges(mdp, C)
-        sccs = _tarjan_sccs(C, edges)
-
-        for scc in sccs:
-            scc_set = set(scc)
-
-            # Skip trivial singleton SCCs without a self-action.
-            if len(scc_set) == 1:
-                (s,) = scc_set
-                if not edges.get(s):
-                    continue
-                # Has at least one action staying in scc (i.e., self-loop in
-                # the restricted graph), so it's an EC of size 1.
-
-            stay = {s: _stay_actions(mdp, s, scc_set) for s in scc_set}
-            states_with_stay = {s for s, acts in stay.items() if acts}
-
-            # Accept only at a fixpoint: the SCC is the whole candidate, so the
-            # edges it was found with are exactly its own stay actions. An SCC of
-            # a larger candidate may be connected only through actions that leave
-            # it (philosophers.3 has such 4-cycles, which Storm correctly reports
-            # as four single-state MECs); it goes back on the worklist instead.
-            if states_with_stay == scc_set and scc_set == C:
-                mecs.append((frozenset(scc_set), stay))
-            elif states_with_stay:
-                worklist.append(states_with_stay)
-
-    return mecs
+    states = sorted(mdp.states if within is None else within, key=repr)
+    index = {s: i for i, s in enumerate(states)}
+    # Per state, the actions whose whole support stays inside, as successor lists.
+    actions = [
+        [a for a in sorted(mdp.topology[s], key=repr)
+         if all(t in index for t in mdp.transition_probabilities[(s, a)])]
+        for s in states
+    ]
+    successors = [
+        [[index[t] for t in mdp.transition_probabilities[(s, a)]] for a in acts]
+        for s, acts in zip(states, actions)
+    ]
+    return [
+        (frozenset(states[i] for i in members),
+         {states[i]: [actions[i][c] for c in choices] for i, choices in members.items()})
+        for members in storm.end_components(successors)
+    ]
 
 
 def find_non_terminal_mecs(

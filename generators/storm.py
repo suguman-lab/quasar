@@ -149,6 +149,30 @@ def storm_mdp(rows: Rows, target: np.ndarray) -> SparseMdp:
     return SparseMdp(SparseModelComponents(transition_matrix=b.build(), state_labeling=labeling))
 
 
+def end_components(successors: List[List[List[int]]]) -> List[dict]:
+    """Maximal end components of a graph given as ``successors[state][choice]`` =
+    list of successor states. Each is returned as {state: [its internal choices]}.
+
+    A state may have no choice at all (a caller restricting to a subset drops the
+    choices that leave it); Storm needs every state to have one, so such a state
+    gets a single move to an extra absorbing state, which is then left out.
+    """
+    n = len(successors)
+    rows: Rows = [
+        [[(t, 1.0 / len(succ)) for t in sorted(set(succ))] for succ in choices] or [[(n, 1.0)]]
+        for choices in successors
+    ]
+    rows.append([[(n, 1.0)]])
+    mdp = storm_mdp(rows, np.zeros(n + 1, dtype=bool))
+    state_ptr = np.cumsum([0] + [len(r) for r in rows])
+    out = []
+    for mec in stormpy.analysis.get_maximal_end_components(mdp):
+        members = {int(s): sorted(int(c) - int(state_ptr[s]) for c in cs) for s, cs in mec}
+        if n not in members:
+            out.append(members)
+    return out
+
+
 def zero_sinks(rows: Rows, target: np.ndarray) -> np.ndarray:
     """Non-target states whose every action is a probability-1 self-loop."""
     return np.array([
