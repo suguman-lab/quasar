@@ -1,0 +1,249 @@
+{
+  "name": "storm",
+  "benchmark": "pacman",
+  "source": "pacman.v2.jani",
+  "property": "crash",
+  "stormpy": "2.0.0",
+  "precision": "1/1000000000000",
+  "n_states": 235,
+  "n_pairs": 295,
+  "n_targets": 3,
+  "n_zero_sinks": 30,
+  "n_nonterminal_states": 202,
+  "n_nonterminal_pairs": 262,
+  "v_star_s0": 0.5510999999999999,
+  "n_nonterminal_mecs": 33,
+  "mecs": [
+    {
+      "states": [
+        70
+      ],
+      "n_exits": 4,
+      "value": 0.0
+    },
+    {
+      "states": [
+        71
+      ],
+      "n_exits": 1,
+      "value": 0.0
+    },
+    {
+      "states": [
+        72
+      ],
+      "n_exits": 1,
+      "value": 0.0
+    },
+    {
+      "states": [
+        73
+      ],
+      "n_exits": 1,
+      "value": 0.0
+    },
+    {
+      "states": [
+        74
+      ],
+      "n_exits": 4,
+      "value": 0.0
+    },
+    {
+      "states": [
+        75
+      ],
+      "n_exits": 1,
+      "value": 0.0
+    },
+    {
+      "states": [
+        76
+      ],
+      "n_exits": 1,
+      "value": 0.0
+    },
+    {
+      "states": [
+        77
+      ],
+      "n_exits": 1,
+      "value": 0.0
+    },
+    {
+      "states": [
+        78
+      ],
+      "n_exits": 4,
+      "value": 0.0
+    },
+    {
+      "states": [
+        79
+      ],
+      "n_exits": 1,
+      "value": 0.0
+    },
+    {
+      "states": [
+        80
+      ],
+      "n_exits": 1,
+      "value": 0.0
+    },
+    {
+      "states": [
+        81
+      ],
+      "n_exits": 1,
+      "value": 0.0
+    },
+    {
+      "states": [
+        124
+      ],
+      "n_exits": 4,
+      "value": 0.0
+    },
+    {
+      "states": [
+        125
+      ],
+      "n_exits": 1,
+      "value": 0.0
+    },
+    {
+      "states": [
+        126
+      ],
+      "n_exits": 1,
+      "value": 0.0
+    },
+    {
+      "states": [
+        127
+      ],
+      "n_exits": 1,
+      "value": 0.0
+    },
+    {
+      "states": [
+        128
+      ],
+      "n_exits": 1,
+      "value": 0.0
+    },
+    {
+      "states": [
+        129
+      ],
+      "n_exits": 1,
+      "value": 0.0
+    },
+    {
+      "states": [
+        130
+      ],
+      "n_exits": 1,
+      "value": 0.0
+    },
+    {
+      "states": [
+        131
+      ],
+      "n_exits": 4,
+      "value": 0.0
+    },
+    {
+      "states": [
+        132
+      ],
+      "n_exits": 1,
+      "value": 0.0
+    },
+    {
+      "states": [
+        133
+      ],
+      "n_exits": 1,
+      "value": 0.0
+    },
+    {
+      "states": [
+        134
+      ],
+      "n_exits": 1,
+      "value": 0.0
+    },
+    {
+      "states": [
+        135
+      ],
+      "n_exits": 1,
+      "value": 0.0
+    },
+    {
+      "states": [
+        136
+      ],
+      "n_exits": 1,
+      "value": 0.0
+    },
+    {
+      "states": [
+        137
+      ],
+      "n_exits": 1,
+      "value": 0.0
+    },
+    {
+      "states": [
+        138
+      ],
+      "n_exits": 4,
+      "value": 0.0
+    },
+    {
+      "states": [
+        139
+      ],
+      "n_exits": 1,
+      "value": 0.0
+    },
+    {
+      "states": [
+        140
+      ],
+      "n_exits": 1,
+      "value": 0.0
+    },
+    {
+      "states": [
+        141
+      ],
+      "n_exits": 1,
+      "value": 0.0
+    },
+    {
+      "states": [
+        142
+      ],
+      "n_exits": 1,
+      "value": 0.0
+    },
+    {
+      "states": [
+        143
+      ],
+      "n_exits": 1,
+      "value": 0.0
+    },
+    {
+      "states": [
+        144
+      ],
+      "n_exits": 1,
+      "value": 0.0
+    }
+  ]
+}

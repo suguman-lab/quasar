@@ -1,0 +1,11 @@
+algorithm,benchmark,seed,final_samples,final_maxQ_i0,V_star_i0,final_V_worst,opt_worst,samples_to_opt_worst,samples_to_opt1e-9_worst,max_drop_worst,final_V_lowest,opt_lowest,samples_to_opt_lowest,samples_to_opt1e-9_lowest,max_drop_lowest,final_V_best,opt_best,samples_to_opt_best,samples_to_opt1e-9_best,max_drop_best,final_V_switch_worst,opt_switch_worst,samples_to_opt_switch_worst,samples_to_opt1e-9_switch_worst,max_drop_switch_worst,final_V_switch_lowest,opt_switch_lowest,samples_to_opt_switch_lowest,samples_to_opt1e-9_switch_lowest,max_drop_switch_lowest,final_V_switch_best,opt_switch_best,samples_to_opt_switch_best,samples_to_opt1e-9_switch_best,max_drop_switch_best,max_solve_res,max_bellman_res
+quasar-br,philosophers.3__collapsed,0,2154435,1,1,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,1.1102230246251563e-16,1.1102230246251563e-16
+quasar-br,philosophers.3__collapsed,1,2154435,1,1,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,0,0
+quasar-br,philosophers.3__collapsed,2,2154435,1,1,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,0,0
+quasar-br,philosophers.3__collapsed,3,1467799,1,1,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,0,0
+quasar-br,philosophers.3__collapsed,4,3162278,1,1,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,1.1102230246251563e-16,1.1102230246251563e-16
+quasar-naive,philosophers.3__collapsed,0,6812920691,0.99999825256991959,1,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,0,0
+quasar-naive,philosophers.3__collapsed,1,6812920691,0.99999336223364776,1,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,0,0
+quasar-naive,philosophers.3__collapsed,2,4641588834,0.99999145754732677,1,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,0,0
+quasar-naive,philosophers.3__collapsed,3,3162277660,0.99999049930915718,1,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,0,0
+quasar-naive,philosophers.3__collapsed,4,4641588834,0.99998649785403837,1,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,1,True,1,1,0,0,0

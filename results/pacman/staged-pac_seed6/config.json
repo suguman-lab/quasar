@@ -1,0 +1,22 @@
+{
+  "algo": {
+    "behavior": "pac",
+    "episode_cap_multiplier": 10,
+    "eps_schedule": null,
+    "q_init": "zero",
+    "step_size": {
+      "type": "one_over_N",
+      "value": null
+    }
+  },
+  "experiment": {
+    "checkpoint_schedule": "log_spaced",
+    "max_samples": 1,
+    "max_wall_seconds": 129600.0,
+    "seed": 6
+  },
+  "mdp": {
+    "id": "pacman"
+  },
+  "source_run_id": "friedrich-nietzsche_9e1470d8b9e03666"
+}

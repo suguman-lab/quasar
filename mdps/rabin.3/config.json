@@ -1,0 +1,17 @@
+{
+  "name": "storm",
+  "benchmark": "rabin.3",
+  "source": "rabin.3.v1.jani",
+  "property": "live",
+  "stormpy": "2.0.0",
+  "precision": "1/1000000000000",
+  "n_states": 1088,
+  "n_pairs": 1557,
+  "n_targets": 384,
+  "n_zero_sinks": 0,
+  "n_nonterminal_states": 704,
+  "n_nonterminal_pairs": 1173,
+  "v_star_s0": 1.0,
+  "n_nonterminal_mecs": 0,
+  "mecs": []
+}

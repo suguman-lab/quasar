@@ -1,0 +1,22 @@
+{
+  "algo": {
+    "behavior": "amogh",
+    "episode_cap_multiplier": 10,
+    "eps_schedule": null,
+    "q_init": "zero",
+    "step_size": {
+      "type": "one_over_N",
+      "value": null
+    }
+  },
+  "experiment": {
+    "checkpoint_schedule": "log_spaced",
+    "max_samples": 1,
+    "max_wall_seconds": 129600.0,
+    "seed": 0
+  },
+  "mdp": {
+    "id": "pacman"
+  },
+  "source_run_id": "aristotle_bb4d05dc4765d867"
+}

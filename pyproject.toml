@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quasar"
+version = "0.1.0"
+description = "QUASAR — Q-learning Under Almost-Sure Asymptotics for Reachability"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pandas",
+    "pyarrow",
+    "matplotlib",
+    "seaborn",  # analysis.plotstyle uses its 'mako' colormap
+    "networkx",
+    "scipy",  # exact policy evaluation in analysis.greedy_values
+    "tqdm",  # imported by the env submodule's JANI converter via generators.build
+]
+
+[project.optional-dependencies]
+# Test deps: `pip install -e ".[test]"`.
+test = [
+    "pytest",
+]
+# Rebuilding mdps/ from the JANI sources (`python -m generators.build`). Only this
+# needs Storm; the built models are committed.
+build = [
+    "stormpy>=2.0",
+]
+[tool.setuptools]
+# The user-authored packages. The upstream benchmark code is NOT packaged here — it
+# lives in the pinned `env/` git submodule and is put on sys.path at import time
+# (see each package's __init__.py and conftest.py).
+packages = ["quasar", "generators", "ground_truth", "analysis", "experiments"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

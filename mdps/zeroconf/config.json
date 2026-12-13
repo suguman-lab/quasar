@@ -1,0 +1,32 @@
+{
+  "name": "storm",
+  "benchmark": "zeroconf",
+  "source": "zeroconf.v1.jani",
+  "property": "correct_max",
+  "stormpy": "2.0.0",
+  "precision": "1/1000000000000",
+  "n_states": 659,
+  "n_pairs": 803,
+  "n_targets": 9,
+  "n_zero_sinks": 1,
+  "n_nonterminal_states": 649,
+  "n_nonterminal_pairs": 793,
+  "v_star_s0": 2.0103281776956928e-05,
+  "n_nonterminal_mecs": 2,
+  "mecs": [
+    {
+      "states": [
+        141
+      ],
+      "n_exits": 1,
+      "value": 0.0
+    },
+    {
+      "states": [
+        154
+      ],
+      "n_exits": 1,
+      "value": 0.0
+    }
+  ]
+}

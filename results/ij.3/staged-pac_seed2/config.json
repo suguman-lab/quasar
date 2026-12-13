@@ -1,0 +1,22 @@
+{
+  "algo": {
+    "behavior": "pac",
+    "episode_cap_multiplier": 10,
+    "eps_schedule": null,
+    "q_init": "zero",
+    "step_size": {
+      "type": "one_over_N",
+      "value": null
+    }
+  },
+  "experiment": {
+    "checkpoint_schedule": "log_spaced",
+    "max_samples": 1,
+    "max_wall_seconds": 129600.0,
+    "seed": 2
+  },
+  "mdp": {
+    "id": "ij.3"
+  },
+  "source_run_id": "john-von-neumann_4fed1b81090f952a"
+}

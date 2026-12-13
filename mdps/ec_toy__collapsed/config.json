@@ -1,0 +1,23 @@
+{
+  "name": "storm-quotient",
+  "benchmark": "ec_toy",
+  "source": "small/ec_toy.prism",
+  "property": "Pmax=? [F \"target\"]",
+  "stormpy": "2.0.0",
+  "precision": "1/1000000000000",
+  "derived_from": "ec_toy",
+  "representative": [
+    0,
+    1,
+    2
+  ],
+  "n_states": 3,
+  "n_pairs": 3,
+  "n_targets": 1,
+  "n_zero_sinks": 1,
+  "n_nonterminal_states": 1,
+  "n_nonterminal_pairs": 1,
+  "v_star_s0": 0.5,
+  "n_nonterminal_mecs": 0,
+  "mecs": []
+}

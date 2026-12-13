@@ -1,0 +1,17 @@
+{
+  "name": "storm",
+  "benchmark": "ij.10",
+  "source": "ij.10.v1.jani",
+  "property": "stable",
+  "stormpy": "2.0.0",
+  "precision": "1/1000000000000",
+  "n_states": 1023,
+  "n_pairs": 5120,
+  "n_targets": 10,
+  "n_zero_sinks": 0,
+  "n_nonterminal_states": 1013,
+  "n_nonterminal_pairs": 5110,
+  "v_star_s0": 1.0,
+  "n_nonterminal_mecs": 0,
+  "mecs": []
+}

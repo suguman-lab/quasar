@@ -1,0 +1,26 @@
+{
+  "algo": {
+    "behavior": "uniform",
+    "episode_cap_multiplier": 10,
+    "eps_schedule": null,
+    "q_init": "zero",
+    "step_size": {
+      "type": "one_over_N",
+      "value": null
+    },
+    "update_ordering": "backward_replay"
+  },
+  "experiment": {
+    "checkpoint_schedule": "log_spaced",
+    "convergence_eps": 0.001,
+    "convergence_metric": "q_error_max",
+    "convergence_patience": 3,
+    "max_samples": 10000000000,
+    "max_wall_seconds": 129600.0,
+    "seed": 2
+  },
+  "mdp": {
+    "id": "firewire"
+  },
+  "source_run_id": "richard-feynman_e2493645f4dda0ff"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "storm",
+  "benchmark": "firewire",
+  "source": "firewire_abst.v1.jani",
+  "property": "elected",
+  "stormpy": "2.0.0",
+  "precision": "1/1000000000000",
+  "n_states": 611,
+  "n_pairs": 694,
+  "n_targets": 1,
+  "n_zero_sinks": 0,
+  "n_nonterminal_states": 610,
+  "n_nonterminal_pairs": 693,
+  "v_star_s0": 1.0,
+  "n_nonterminal_mecs": 0,
+  "mecs": []
+}

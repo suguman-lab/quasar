@@ -1,0 +1,17 @@
+{
+  "name": "storm",
+  "benchmark": "consensus.2",
+  "source": "consensus.2.v1.jani",
+  "property": "c1",
+  "stormpy": "2.0.0",
+  "precision": "1/1000000000000",
+  "n_states": 272,
+  "n_pairs": 400,
+  "n_targets": 8,
+  "n_zero_sinks": 0,
+  "n_nonterminal_states": 264,
+  "n_nonterminal_pairs": 392,
+  "v_star_s0": 1.0,
+  "n_nonterminal_mecs": 0,
+  "mecs": []
+}

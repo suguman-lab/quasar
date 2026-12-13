@@ -1,0 +1,1 @@
+{"states": [0, 1, 2], "actions": [0], "initial_state": 0, "goal_states": [1], "terminal_zero_states": [2]}

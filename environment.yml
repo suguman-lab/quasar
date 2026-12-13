@@ -1,0 +1,30 @@
+# QUASAR conda environment — the third leg of reproducibility (code + data + env).
+#
+# This file is a SPEC sufficient to bootstrap the environment:
+#     conda env create -f environment.yml
+#     conda activate ltl-reachability
+#     pip install -e .
+#
+# To make it an authoritative, version-PINNED record (do this once on Phoenix,
+# from the working env, then commit the result):
+#     conda activate ltl-reachability
+#     conda env export --no-builds > environment.yml
+#
+# After pinning, the commit SHA stamped into each run's summary.json (code_sha)
+# tells you exactly which environment.yml was active — closing the loop from a
+# result back to the precise code AND dependencies that produced it.
+name: ltl-reachability
+channels:
+  - conda-forge
+dependencies:
+  - python>=3.10
+  - numpy
+  - pandas
+  - pyarrow      # parquet I/O for trajectories / metrics / index
+  - matplotlib
+  - networkx
+  - scipy        # exact policy evaluation (analysis.greedy_values)
+  - seaborn      # analysis.plotstyle colormap
+  - tqdm         # required by env/ submodule's convert_jani_to_mdp (tier-3 generator)
+  - psutil       # peak-RSS / resource tracking in comparison/resources.py
+  - pip

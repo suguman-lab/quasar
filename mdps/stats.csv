@@ -1,0 +1,13 @@
+mdp_id,states,actions,state_action_pairs,transitions,target_states,p_min,n_mecs,n_non_terminal_mecs,no_mec,largest_mec,n_zero_sinks,mec_free_modulo_sinks,derived_from,v_star_s0,n_v_zero,n_v_one,n_v_frac,n_decision_states,action_gap_min,action_gap_mean,action_gap_median
+consensus.2,272,4,400,492,8,0.5,8,0,True,1,0,True,,0.9999999999936382,0,272,0,0,,,
+csma,1038,11,1054,1282,90,0.25,3,1,False,1,1,True,,0.5,552,476,10,0,,,
+csma__collapsed,1038,11,1054,1282,90,0.25,3,1,False,1,1,True,csma,0.5,552,476,10,0,,,
+firewire,623,6,714,750,1,0.5,1,0,True,1,0,True,,1.0,0,623,0,0,,,
+ij.10,1023,11,5120,8960,10,0.5,1,0,True,10,0,True,,0.9999999999812957,0,1023,0,0,,,
+ij.3,7,4,12,21,3,0.5,1,0,True,3,0,True,,0.9999999999990905,0,7,0,0,,,
+pacman,498,10,592,620,69,0.08,105,102,False,1,62,False,,0.5511,374,99,25,0,,,
+pacman__collapsed,498,10,552,580,69,0.08,65,62,False,1,62,True,pacman,0.5511,374,99,25,0,,,
+philosophers.3,956,6,3342,3696,240,0.5,1,0,True,956,0,True,,1.0,0,956,0,0,,,
+rabin.3,27766,4,45636,137802,5016,0.03125,1,0,True,27766,0,True,,1.0,0,27766,0,0,,,
+zeroconf,670,10,827,997,20,0.0001025262467191601,23,3,False,1,1,False,,2.0103281776956928e-05,177,107,386,48,0.17099656233881616,0.41772076893969917,0.1899961803764624
+zeroconf__collapsed,670,10,825,995,20,0.0001025262467191601,21,1,False,1,1,True,zeroconf,2.0103281776956928e-05,177,107,386,48,0.17099656233881616,0.41772076893969917,0.1899961803764624

@@ -1,0 +1,11 @@
+// The smallest MDP on which QUASAR overestimates (paper, sup. mat. "Necessity of Assumption 1").
+// State 0 has a self-loop `stay` -- a non-terminal end component -- and an action `try`
+// that reaches the target 1 with probability 0.5 and the sink 2 otherwise. V*(0) = 0.5.
+mdp
+module ec_toy
+  s : [0..2] init 0;
+  [stay] s=0 -> (s'=0);
+  [try]  s=0 -> 0.5:(s'=1) + 0.5:(s'=2);
+  [done] s>=1 -> (s'=s);
+endmodule
+label "target" = s=1;

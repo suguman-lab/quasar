@@ -1,0 +1,1222 @@
+{
+  "name": "storm",
+  "benchmark": "philosophers.3",
+  "source": "philosophers-mdp.3.v1.jani",
+  "property": "eat",
+  "stormpy": "2.0.0",
+  "precision": "1/1000000000000",
+  "n_states": 440,
+  "n_pairs": 1239,
+  "n_targets": 96,
+  "n_zero_sinks": 0,
+  "n_nonterminal_states": 344,
+  "n_nonterminal_pairs": 1143,
+  "v_star_s0": 1.0,
+  "n_nonterminal_mecs": 172,
+  "mecs": [
+    {
+      "states": [
+        0
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        1
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        2
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        3
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        4
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        5
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        6
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        7
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        8
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        9
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        10
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        11
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        12
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        13
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        14
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        15
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        16
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        17
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        18
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        19
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        20
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        22
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        23
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        24
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        25
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        26
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        27
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        28
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        29
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        30
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        31
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        33
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        34
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        35
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        36
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        38
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        39
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        40
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        41
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        42
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        43
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        45
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        46
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        47
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        49
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        53
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        54
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        56
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        57
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        58
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        59
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        60
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        61
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        62
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        63
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        66
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        67
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        70
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        71
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        72
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        74
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        78
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        79
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        80
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        81
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        83
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        84
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        85
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        87
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        91
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        92
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        104
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        105
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        106
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        107
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        108
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        109
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        110
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        111
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        114
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        117
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        122
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        124
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        129
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        135
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        137
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        139
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        141
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        149
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        154
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        156
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        163
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        166
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        167
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        170
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        176
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        177
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        182
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        187
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        189
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        190
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        191
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        197
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        199
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        201
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        204
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        207
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        208
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        209
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        212
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        223
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        225
+      ],
+      "n_exits": 3,
+      "value": 1.0
+    },
+    {
+      "states": [
+        230
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        234
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        236
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        238
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        247
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        248
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        251
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        252
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        253
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        256
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        262
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        265
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        276
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        283
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        290
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        293
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        295
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        301
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        339
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        344
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        346
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        347
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        352
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        354
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        357
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        361
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        364
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        365
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        369
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        372
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        376
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        381
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        383
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        386
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        392
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        394
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        401
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        402
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        403
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        406
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        410
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        411
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        413
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        414
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        416
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        420
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        423
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        424
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        428
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        429
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        430
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        431
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        432
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        433
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        434
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        435
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        436
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        437
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        438
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    },
+    {
+      "states": [
+        439
+      ],
+      "n_exits": 2,
+      "value": 1.0
+    }
+  ]
+}

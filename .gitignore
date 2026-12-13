@@ -1,0 +1,50 @@
+logs/*
+old/*
+plots/*
+vibed_old/*
+results_no_true_error/*
+
+# results/ is no longer scratch: it is the curated public export of the run
+# archive, produced by scripts/export_results.py and tracked on purpose (~2 MB).
+
+# Benchmark MDPs: commit the provenance-pinned .jani sources; ignore generated metadata
+mdp_models/*.csv
+!mdp_models/*.jani
+
+# Q-learning experiment infrastructure
+# The Storm-built benchmark models under mdps/ are committed, so nothing downstream
+# needs stormpy. Only the legacy pre-Storm builds are ignored.
+mdps/tier*/
+runs/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# OS
+.DS_Store
+*.swp
+
+# SLURM logs + generated job scripts
+slurm/logs/
+slurm/jobs/
+
+# Local cluster-loop config (holds account + project-storage paths)
+scripts/config.sh
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Generated experiment outputs (regenerable; code lives in experiments/*.py)
+experiments/*/report.md
+experiments/*/metrics.parquet
+experiments/*/figures/
+
+# Comparison run outputs (regenerable; code lives in comparison/*.py).
+# Mirrors the runs/ and experiments/*/metrics.parquet convention.
+comparison/*/
+quasar-artifact.zip
