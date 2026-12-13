@@ -38,11 +38,11 @@ from typing import Iterable, Optional
 
 import pandas as pd
 
-from quasar.metrics import samples_to_converge
-from quasar.benchmarks import TABLE1_ORDER
-from quasar.registry import REPORTED
+from quasar.evaluation.metrics import samples_to_converge
+from quasar.models.benchmarks import TABLE1_ORDER
+from quasar.runs.registry import REPORTED
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(__file__).resolve().parents[2]
 
 #: Columns every row of :func:`load_curves` carries, in order.
 CURVE_COLUMNS = [
@@ -113,7 +113,7 @@ def v_star_s0() -> dict[str, float]:
     interval against ground truth), so the published results are self-describing
     -- a reader can plot values rather than errors without rebuilding the models.
 
-    This is a convenience, not the source of truth: ``quasar.value_iteration``
+    This is a convenience, not the source of truth: ``quasar.evaluation.value_iteration``
     computes V* exactly from the model; prefer that and use this to *check* it.
     """
     out: dict[str, float] = {}
@@ -165,7 +165,7 @@ def samples_to_eps(
 ) -> pd.DataFrame:
     """Per (benchmark, algorithm, seed): when ``key`` first *stays* below ``eps``.
 
-    Threshold semantics are :func:`quasar.metrics.samples_to_converge`'s -- the
+    Threshold semantics are :func:`quasar.evaluation.metrics.samples_to_converge`'s -- the
     reported sample count is the ONSET of the first run of ``patience``
     consecutive sub-``eps`` checkpoints, not its confirmation, so a lone dip
     below ``eps`` that bounces back does not count.

@@ -20,7 +20,7 @@ from typing import Dict, Hashable, List, Tuple
 import numpy as np
 
 from mdp import MDP
-from quasar.policy_evaluation import compute_v_pi
+from quasar.evaluation.policy_evaluation import compute_v_pi
 
 
 def compute_metrics(
@@ -113,7 +113,7 @@ def samples_to_converge(
 
     `rows` are the per-checkpoint metric dicts from :func:`compute_metrics`, in
     ascending-t order. This is the post-hoc twin of the live early-stop callback in
-    quasar.runner: same eps/patience semantics, but that callback necessarily fires
+    quasar.runs.runner: same eps/patience semantics, but that callback necessarily fires
     at the patience-th checkpoint (it cannot confirm a run before seeing it), whereas
     here we have the whole curve and can name the run's onset.
     """
@@ -166,7 +166,7 @@ def greedy_policy_from_array(
 
 def load_and_compute(run_dir: Path, mdp_dir: Path | None = None) -> List[dict]:
     """Load a run bundle from disk and recompute its metrics."""
-    from quasar.run_bundle import RunBundle
+    from quasar.runs.run_bundle import RunBundle
 
     bundle = RunBundle(run_dir, mdp_dir=mdp_dir)
     rows = compute_metrics(

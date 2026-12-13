@@ -1,8 +1,8 @@
 """The convergence_metric knob: the q_error_max early-stop fires on the full-table
 sup-norm, agrees numerically with the post-hoc metric, and patience guards it.
 
-The load-bearing invariant: the early-stop closure (quasar.runner._build_should_stop)
-and the post-hoc q_error_max (quasar.metrics.compute_metrics) must measure the
+The load-bearing invariant: the early-stop closure (quasar.runs.runner._build_should_stop)
+and the post-hoc q_error_max (quasar.evaluation.metrics.compute_metrics) must measure the
 *same* number on the *same* Q -- otherwise a run could early-stop while its recorded
 samples_to_0.001 says it never crossed the bar.
 """
@@ -11,14 +11,14 @@ import numpy as np
 
 from mdp import MDP
 
-from quasar.config import (
+from quasar.core.config import (
     AlgoConfig,
     ExperimentConfig,
     MDPRef,
     RunConfig,
     StepSizeConfig,
 )
-from quasar.runner import _build_should_stop
+from quasar.runs.runner import _build_should_stop
 
 
 def _chain(length: int):
@@ -90,9 +90,9 @@ def test_qmax_stop_resets_on_a_transient_dip():
 
 
 def test_qmax_closure_agrees_with_posthoc_metric():
-    """The closure's sup-norm == quasar.metrics' q_error_max on the same Q, so the
+    """The closure's sup-norm == quasar.evaluation.metrics' q_error_max on the same Q, so the
     early-stop boolean flips exactly at the metric's threshold (no drift)."""
-    from quasar.metrics import compute_metrics
+    from quasar.evaluation.metrics import compute_metrics
 
     mdp = _chain(4)
     si, ai, q_star, v_star = _ground_truth(mdp, 4)

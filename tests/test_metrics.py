@@ -2,7 +2,7 @@
 
 The keystone test runs a config end-to-end through the runner, then recomputes
 the metrics from the on-disk checkpoints via the post-hoc path
-(quasar.metrics.load_and_compute) and asserts they are identical. This is the
+(quasar.evaluation.metrics.load_and_compute) and asserts they are identical. This is the
 guarantee that collapsing the two former metric implementations into one held:
 the live run and the post-hoc recompute cannot drift.
 """
@@ -12,11 +12,11 @@ import pandas as pd
 
 from mdp import MDP
 
-from quasar.metrics import compute_metrics, load_and_compute, samples_to_converge
-from quasar.value_iteration import compute_q_star, compute_v_star
-from quasar import runner
-from quasar.config import AlgoConfig, ExperimentConfig, MDPRef, RunConfig, StepSizeConfig
-from quasar.mdp_io import load_ground_truth, load_mdp, save_mdp
+from quasar.evaluation.metrics import compute_metrics, load_and_compute, samples_to_converge
+from quasar.evaluation.value_iteration import compute_q_star, compute_v_star
+from quasar.runs import runner
+from quasar.core.config import AlgoConfig, ExperimentConfig, MDPRef, RunConfig, StepSizeConfig
+from quasar.models.mdp_io import load_ground_truth, load_mdp, save_mdp
 
 
 def _chain_mdp() -> MDP:

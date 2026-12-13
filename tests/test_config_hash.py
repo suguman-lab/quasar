@@ -1,6 +1,6 @@
 """Canonical hashing of RunConfig is stable and discriminative."""
 
-from quasar.config import (
+from quasar.core.config import (
     AlgoConfig,
     EpsScheduleConfig,
     ExperimentConfig,

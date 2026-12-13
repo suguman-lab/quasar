@@ -6,7 +6,7 @@ matplotlib.use("Agg")
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 
-from quasar.plotstyle import CMAP, PALETTE, serif_title, use_magazine_style
+from quasar.paper.plotstyle import CMAP, PALETTE, serif_title, use_magazine_style
 
 
 def test_use_magazine_style_sets_rcparams_palette_and_cmap():

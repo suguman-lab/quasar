@@ -12,7 +12,7 @@ Reads only the committed measurements under ``results/`` and the committed model
   5. Table 1 (final error and samples to a sustained error below 1e-2).
 
 To produce new measurements instead, see ``scripts/quickstart.py`` for one run and
-``quasar/runner.py`` for the run format.
+``quasar/runs/runner.py`` for the run format.
 """
 
 from __future__ import annotations
@@ -29,9 +29,9 @@ matplotlib.use("Agg")
 
 import pandas as pd  # noqa: E402
 
-from quasar import figures, report  # noqa: E402
-from quasar.plotstyle import use_magazine_style  # noqa: E402
-from quasar.results import load_curves, manifest, v_star_s0  # noqa: E402
+from quasar.paper import figures, report  # noqa: E402
+from quasar.paper.plotstyle import use_magazine_style  # noqa: E402
+from quasar.paper.results import load_curves, manifest, v_star_s0  # noqa: E402
 
 FIG_DIR = REPO_ROOT / "results" / "figures"
 TOL = 1e-9

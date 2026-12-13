@@ -40,8 +40,8 @@ every result is checked against the Bellman optimality operator (``bellman_res_*
 
 Usage (from the repo root):
 
-    python -m quasar.greedy_values run --benchmarks pacman zeroconf csma --algorithms quasar-br
-    python -m quasar.greedy_values summarize
+    python -m quasar.evaluation.greedy_values run --benchmarks pacman zeroconf csma --algorithms quasar-br
+    python -m quasar.evaluation.greedy_values summarize
 """
 
 from __future__ import annotations
@@ -57,7 +57,7 @@ import pandas as pd
 import scipy.sparse as sp
 import scipy.sparse.linalg as spla
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_OUT = REPO_ROOT / "results" / "main" / "greedy_values.csv"
 
 SOLVE_RESIDUAL_TOL = 1e-12  # ||(I - P) x - b||_inf required of every linear solve
@@ -439,7 +439,7 @@ def _manifest_cells(manifest: Path, benchmarks, algorithms) -> pd.DataFrame:
 def _run_dir_cells(run_dirs) -> pd.DataFrame:
     """Cells for run bundles outside the paper's MANIFEST (e.g. reruns), with the
     algorithm read from the config and the benchmark from the model id."""
-    from quasar.benchmarks import from_legacy_id
+    from quasar.models.benchmarks import from_legacy_id
     rows = []
     for d in map(Path, run_dirs):
         cfg = json.loads((d / "config.json").read_text())

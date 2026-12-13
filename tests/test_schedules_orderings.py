@@ -15,14 +15,14 @@ import pytest
 from mdp import MDP
 from mdp_simulator import MDPSimulator
 
-from quasar.config import (
+from quasar.core.config import (
     AlgoConfig,
     ExperimentConfig,
     MDPRef,
     RunConfig,
     StepSizeConfig,
 )
-from quasar.learner import _make_alpha_fn, run_quasar
+from quasar.core.learner import _make_alpha_fn, run_quasar
 
 
 # ---------------------------------------------------------------- fixtures

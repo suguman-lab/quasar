@@ -1,9 +1,9 @@
 """The reporting layer: the paper's figures and tables over ``results/``.
 
 Every figure QUASAR reports has the same shape -- a 3x3 grid of benchmarks in
-:data:`~quasar.benchmarks.FIGURE_ORDER`, log sample count on x, one series per
+:data:`~quasar.models.benchmarks.FIGURE_ORDER`, log sample count on x, one series per
 reported algorithm -- and every table is a fold of the same tidy frame that
-:func:`quasar.results.load_curves` returns. That shape lives here so the panel layout, colours
+:func:`quasar.paper.results.load_curves` returns. That shape lives here so the panel layout, colours
 and cross-seed aggregation are exercised by one implementation.
 
 Cross-seed aggregation (:func:`seed_band`) treats each seed's curve as the step
@@ -11,8 +11,8 @@ function it is: forward-filled onto the union sample grid, then masked past that
 seed's own last checkpoint. A seed that stopped early therefore *leaves* the
 band instead of being extrapolated across a decade of samples it never ran.
 
-Colours come from :mod:`quasar.plotstyle`; labels come from
-:data:`quasar.registry.REPORTED`, so a rename of an algorithm propagates here.
+Colours come from :mod:`quasar.paper.plotstyle`; labels come from
+:data:`quasar.runs.registry.REPORTED`, so a rename of an algorithm propagates here.
 """
 
 from __future__ import annotations
@@ -22,9 +22,9 @@ from typing import Iterable, Mapping, Optional
 import numpy as np
 import pandas as pd
 
-from quasar.plotstyle import PALETTE, serif_title
-from quasar.benchmarks import DAGGERED, FIGURE_ORDER, TABLE1_ORDER
-from quasar.registry import REPORTED
+from quasar.paper.plotstyle import PALETTE, serif_title
+from quasar.models.benchmarks import DAGGERED, FIGURE_ORDER, TABLE1_ORDER
+from quasar.runs.registry import REPORTED
 
 #: Draw order of the three reported algorithms, and their stable colours
 #: (teal / ochre / brick from the editorial palette).
@@ -60,12 +60,12 @@ def algo_label(key: str) -> str:
 def model_v_star_s0() -> dict[str, float]:
     """V*(s0) per benchmark, read from the exact ground truth built in ``models/built/``.
 
-    The counterpart of :func:`quasar.results.v_star_s0`, which reports what
+    The counterpart of :func:`quasar.paper.results.v_star_s0`, which reports what
     the *runs* recorded. Comparing the two checks that the published results
     were produced against the models this repository builds.
     """
-    from quasar.mdp_io import load_ground_truth, load_mdp  # needs the env submodule
-    from quasar.paths import mdps_dir
+    from quasar.models.mdp_io import load_ground_truth, load_mdp  # needs the env submodule
+    from quasar.runs.paths import mdps_dir
 
     out = {}
     for name in TABLE1_ORDER:
@@ -103,9 +103,9 @@ def benchmark_structure() -> pd.DataFrame:
     """
     import json
 
-    from quasar.benchmarks import training_id
-    from quasar.mdp_io import load_ground_truth, load_mdp
-    from quasar.paths import mdps_dir
+    from quasar.models.benchmarks import training_id
+    from quasar.models.mdp_io import load_ground_truth, load_mdp
+    from quasar.runs.paths import mdps_dir
 
     rows = []
     for name in TABLE1_ORDER:
@@ -137,7 +137,7 @@ def benchmark_structure() -> pd.DataFrame:
 def seed_band(df: pd.DataFrame, column: str) -> Optional[pd.DataFrame]:
     """Cross-seed median of ``column`` with a min-max band.
 
-    ``df`` is the slice of :func:`quasar.results.load_curves` for one
+    ``df`` is the slice of :func:`quasar.paper.results.load_curves` for one
     (benchmark, algorithm) cell. Returns columns ``x`` / ``median`` / ``lo`` /
     ``hi`` on the union of the seeds' sample grids, or ``None`` when no seed
     records ``column`` (staged PAC has no Q-table, so its ``q_error_max`` is

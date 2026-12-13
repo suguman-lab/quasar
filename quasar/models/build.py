@@ -3,7 +3,7 @@
 A one-time step that runs before any Q-learning; all downstream runs reference the
 stored MDPs by id. For each benchmark this writes ``models/built/<name>/`` -- the *episode
 model* (targets absorbing, cut to what an episode can reach; see
-:mod:`quasar.storm`) -- and, for a benchmark with non-terminal end components,
+:mod:`quasar.models.storm`) -- and, for a benchmark with non-terminal end components,
 the MEC quotient at ``models/built/<name>__collapsed/``, the model QUASAR trains on.
 
 Ground truth and end components both come from Storm. This is the only entry point
@@ -11,8 +11,8 @@ that needs ``stormpy`` (``pip install -e ".[build]"``); the built ``models/built
 committed, so running and plotting need no Storm.
 
 Usage (from repo root):
-    python -m quasar.build              # all nine + ec_toy, plus quotients
-    python -m quasar.build ij.3 csma    # just these
+    python -m quasar.models.build              # all nine + ec_toy, plus quotients
+    python -m quasar.models.build ij.3 csma    # just these
 """
 
 from __future__ import annotations
@@ -24,10 +24,10 @@ from pathlib import Path
 
 import numpy as np
 
-from quasar.value_iteration import compute_q_star, compute_v_star
-from quasar.benchmarks import BENCHMARKS, PROPERTIES, SMALL_MODELS, TABLE1_ORDER, collapsed_id
-from quasar.mdp_io import save_mdp
-from quasar.paths import mdps_dir
+from quasar.evaluation.value_iteration import compute_q_star, compute_v_star
+from quasar.models.benchmarks import BENCHMARKS, PROPERTIES, SMALL_MODELS, TABLE1_ORDER, collapsed_id
+from quasar.models.mdp_io import save_mdp
+from quasar.runs.paths import mdps_dir
 
 
 def build_one(
@@ -55,7 +55,7 @@ def build_one(
 
 
 def write_episode_model(em, out_dir: Path, gen_config: dict) -> Path:
-    """Write a :class:`quasar.storm.EpisodeModel` in the ``models/built/<id>/`` format.
+    """Write a :class:`quasar.models.storm.EpisodeModel` in the ``models/built/<id>/`` format.
 
     States are ``0..S-1`` and a state's actions are ``0..k-1``, both in Storm's order.
     Zero sinks are recorded as ``terminal_zero_states`` so the learner ends the
@@ -118,8 +118,8 @@ def build_from_storm(name: str, force: bool = False) -> list[Path]:
     """Build ``models/built/<name>/`` and, if Storm finds a non-terminal MEC, its quotient."""
     import stormpy
 
-    from quasar import storm
-    from quasar.quotient import mec_quotient
+    from quasar.models import storm
+    from quasar.models.quotient import mec_quotient
 
     base_dir = mdps_dir() / name
     quot_dir = mdps_dir() / collapsed_id(name)

@@ -4,7 +4,7 @@ Covers five claims:
   1. The per-checkpoint visit counts N are a *sufficient statistic* for the
      trajectory's only consumed content (cumulative visits per pair at t_k).
   2. The default run holds no per-step trajectory in RAM; --raw-trajectory restores it.
-  3. quasar.run_bundle.load_visits prefers the stored N and falls back to the
+  3. quasar.runs.run_bundle.load_visits prefers the stored N and falls back to the
      trajectory for legacy runs (matching the old searchsorted semantics).
   4. The early-stop callback honours patience-K and actually terminates the loop.
   5. RunBundle is the one interface over a written run: what the runner writes
@@ -17,13 +17,13 @@ import pandas as pd
 from mdp import MDP
 from mdp_simulator import MDPSimulator
 
-from quasar.run_bundle import RunBundle, is_run_complete, load_visits
-from quasar.value_iteration import compute_q_star, compute_v_star
-from quasar import runner
-from quasar.config import AlgoConfig, ExperimentConfig, MDPRef, RunConfig, StepSizeConfig
-from quasar.learner import run_quasar
-from quasar.qtable import QIndex
-from quasar.runner import _build_should_stop
+from quasar.runs.run_bundle import RunBundle, is_run_complete, load_visits
+from quasar.evaluation.value_iteration import compute_q_star, compute_v_star
+from quasar.runs import runner
+from quasar.core.config import AlgoConfig, ExperimentConfig, MDPRef, RunConfig, StepSizeConfig
+from quasar.core.learner import run_quasar
+from quasar.core.qtable import QIndex
+from quasar.runs.runner import _build_should_stop
 
 
 def _chain_sim() -> MDPSimulator:
@@ -155,7 +155,7 @@ def _save_chain(mdp_dir):
     mdp = sim.gt_mdp
     q_star = compute_q_star(mdp)
     v_star = compute_v_star(q_star, mdp)
-    from quasar.mdp_io import save_mdp
+    from quasar.models.mdp_io import save_mdp
 
     save_mdp(mdp, mdp_dir, {"name": "chain"}, q_star, v_star)
 

@@ -36,10 +36,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import quasar  # noqa: E402,F401  (puts the env/ submodule on sys.path)
 from mdp_simulator import MDPSimulator  # noqa: E402
 
-from quasar.config import AlgoConfig, ExperimentConfig, MDPRef, RunConfig, StepSizeConfig
-from quasar.learner import run_quasar
-from quasar.mdp_io import load_ground_truth, load_mdp
-from quasar.paths import mdps_dir
+from quasar.core.config import AlgoConfig, ExperimentConfig, MDPRef, RunConfig, StepSizeConfig
+from quasar.core.learner import run_quasar
+from quasar.models.mdp_io import load_ground_truth, load_mdp
+from quasar.runs.paths import mdps_dir
 
 OUT_DIR = Path(__file__).resolve().parent.parent / "results" / "toy"
 MODELS = ("ec_toy", "ec_toy__collapsed")
@@ -115,7 +115,7 @@ def plot(df: pd.DataFrame, path: Path) -> None:
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    from quasar.plotstyle import PALETTE, serif_title, use_magazine_style
+    from quasar.paper.plotstyle import PALETTE, serif_title, use_magazine_style
 
     use_magazine_style()
     fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.6), sharey=True, facecolor="white")

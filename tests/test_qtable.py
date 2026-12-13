@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from quasar.qtable import QIndex
+from quasar.core.qtable import QIndex
 
 
 def test_to_array_places_values_and_nans_missing():

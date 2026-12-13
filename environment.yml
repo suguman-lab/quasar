@@ -23,8 +23,8 @@ dependencies:
   - pyarrow      # parquet I/O for trajectories / metrics / index
   - matplotlib
   - networkx
-  - scipy        # exact policy evaluation (quasar.greedy_values)
-  - seaborn      # quasar.plotstyle colormap
+  - scipy        # exact policy evaluation (quasar.evaluation.greedy_values)
+  - seaborn      # quasar.paper.plotstyle colormap
   - tqdm         # required by env/ submodule's convert_jani_to_mdp (tier-3 generator)
   - psutil       # peak-RSS / resource tracking in comparison/resources.py
   - pip

@@ -10,7 +10,7 @@ Given the non-terminal MECs Storm found, each is replaced by one state:
   - a component with no exit pair becomes a zero sink (one probability-1 self-loop).
 
 A single-state component is the special case "drop its self-loop actions". ``V*`` is
-unchanged at every surviving state; :mod:`quasar.build` re-checks that with Storm.
+unchanged at every surviving state; :mod:`quasar.models.build` re-checks that with Storm.
 """
 
 from __future__ import annotations

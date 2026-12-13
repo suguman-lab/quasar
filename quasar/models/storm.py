@@ -13,7 +13,7 @@ Terminology (the paper's): a *terminal* state is a target or a *zero sink* -- a 
 state whose every action is a probability-1 self-loop. A *non-terminal MEC* is a MEC that
 is neither. Assumption 1 says there are none.
 
-Nothing downstream needs stormpy: :mod:`quasar.build` writes the results to
+Nothing downstream needs stormpy: :mod:`quasar.models.build` writes the results to
 ``models/built/<id>/`` and everything else reads those files.
 """
 
@@ -29,9 +29,9 @@ import stormpy
 from stormpy.datastructures import SparseMatrixBuilder
 from stormpy.models import SparseMdp, SparseModelComponents, StateLabeling
 
-from quasar.benchmarks import BENCHMARKS, PROPERTIES, SMALL_MODELS
+from quasar.models.benchmarks import BENCHMARKS, PROPERTIES, SMALL_MODELS
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(__file__).resolve().parents[2]
 JANI_DIR = REPO_ROOT / "models" / "sources"
 SMALL_DIR = JANI_DIR / "small"
 

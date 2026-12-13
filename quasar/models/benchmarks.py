@@ -7,7 +7,7 @@ artifact), which is how `firewire_abst_v1`, `tier3_firewire_abst_v1`, and
 `firewire` all came to mean the same model.
 
 An ``mdp_id`` is the directory name under ``models/built/`` and the ``mdp.id`` field of
-a :class:`~quasar.config.RunConfig`. It is now the paper name verbatim --
+a :class:`~quasar.core.config.RunConfig`. It is now the paper name verbatim --
 ``ij.3``, ``rabin.3``, ``csma`` -- so a reader never has to translate.
 
 MEC-quotient variants
@@ -15,7 +15,7 @@ MEC-quotient variants
 Three benchmarks (the *daggered* set: ``philosophers.3``, ``pacman``,
 ``zeroconf``) contain non-terminal end components, by Storm's decomposition, and
 therefore violate Assumption 1 in their original form. QUASAR trains on their MEC-quotient variant, ``<name>__collapsed``,
-produced by :mod:`quasar.quotient`. The staged-PAC baseline always runs the
+produced by :mod:`quasar.models.quotient`. The staged-PAC baseline always runs the
 original, because it collapses MECs internally. :func:`training_id` encodes
 that protocol so no caller has to remember it.
 
@@ -78,7 +78,7 @@ FIGURE_ORDER: List[str] = [
 #: philosophers.3; csma's only candidate is a zero sink, which is terminal.)
 DAGGERED: tuple[str, ...] = ("philosophers.3", "pacman", "zeroconf")
 
-#: Suffix marking a MEC-quotient variant (see :mod:`quasar.quotient`).
+#: Suffix marking a MEC-quotient variant (see :mod:`quasar.models.quotient`).
 COLLAPSED_SUFFIX = "__collapsed"
 
 #: Sample budget for a benchmark run, unless a config overrides it.

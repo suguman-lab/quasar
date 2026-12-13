@@ -32,13 +32,13 @@ sys.path.insert(0, str(REPO_ROOT))
 import quasar  # noqa: E402,F401  (puts the env/ submodule on sys.path)
 from mdp_simulator import MDPSimulator  # noqa: E402
 
-from quasar.greedy_values import _evaluate_rows, _first_pair, greedy_ties, load_model  # noqa: E402
-from quasar.benchmarks import SMALL_MODELS, TABLE1_ORDER, collapsed_id  # noqa: E402
-from quasar.config import AlgoConfig, ExperimentConfig, MDPRef, RunConfig, StepSizeConfig  # noqa: E402
-from quasar.learner import run_quasar  # noqa: E402
-from quasar.mdp_io import load_mdp  # noqa: E402
-from quasar.paths import mdps_dir  # noqa: E402
-from quasar.qtable import QIndex  # noqa: E402
+from quasar.evaluation.greedy_values import _evaluate_rows, _first_pair, greedy_ties, load_model  # noqa: E402
+from quasar.models.benchmarks import SMALL_MODELS, TABLE1_ORDER, collapsed_id  # noqa: E402
+from quasar.core.config import AlgoConfig, ExperimentConfig, MDPRef, RunConfig, StepSizeConfig  # noqa: E402
+from quasar.core.learner import run_quasar  # noqa: E402
+from quasar.models.mdp_io import load_mdp  # noqa: E402
+from quasar.runs.paths import mdps_dir  # noqa: E402
+from quasar.core.qtable import QIndex  # noqa: E402
 
 
 def learn(mdp, mdp_id: str, ordering: str, samples: int, seed: int):
@@ -103,7 +103,7 @@ def main(argv=None) -> int:
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    from quasar.plotstyle import PALETTE, use_magazine_style
+    from quasar.paper.plotstyle import PALETTE, use_magazine_style
 
     use_magazine_style()
     ts = [r[0] for r in rows]

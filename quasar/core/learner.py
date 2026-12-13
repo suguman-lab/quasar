@@ -53,7 +53,7 @@ from typing import Callable, Dict, Hashable, List, Tuple
 import numpy as np
 
 from mdp import MDP
-from quasar.config import RunConfig
+from quasar.core.config import RunConfig
 
 
 def build_log_spaced_checkpoints(max_samples: int, per_decade: int = 6) -> List[int]:
@@ -162,7 +162,7 @@ def run_quasar(
     `should_stop` (optional): evaluated at each checkpoint with (t, Q). Returning
     True stops the run early after recording that checkpoint. The learner itself
     holds no ground-truth knowledge; the convergence policy lives in the caller's
-    closure (see quasar.runner).
+    closure (see quasar.runs.runner).
 
     Returns a result dict:
       {
@@ -183,7 +183,7 @@ def run_quasar(
     mdp: MDP = simulator.gt_mdp
     goals = mdp.goal_states
     # Zero sinks: absorbing non-goal states the episode ends on. A
-    # structural property of the stored MDP, attached by quasar.mdp_io.load_mdp;
+    # structural property of the stored MDP, attached by quasar.models.mdp_io.load_mdp;
     # MDPs built directly (tests, comparison adapters) simply have none.
     sinks = getattr(mdp, "terminal_zero_states", None) or set()
     states = mdp.states

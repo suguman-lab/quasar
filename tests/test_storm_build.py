@@ -1,6 +1,6 @@
 """The committed ``models/built/`` tree against what the paper states and an independent solver.
 
-Storm produced these files (``python -m quasar.build``). The tests below read only
+Storm produced these files (``python -m quasar.models.build``). The tests below read only
 the files, so they run without stormpy; ``test_rebuild_matches_committed`` re-runs Storm
 when it is installed.
 """
@@ -10,10 +10,10 @@ import json
 import numpy as np
 import pytest
 
-from quasar.value_iteration import compute_q_star, compute_v_star
-from quasar.benchmarks import DAGGERED, SMALL_MODELS, TABLE1_ORDER, collapsed_id, training_id
-from quasar.mdp_io import load_ground_truth, load_mdp
-from quasar.paths import REPO_ROOT
+from quasar.evaluation.value_iteration import compute_q_star, compute_v_star
+from quasar.models.benchmarks import DAGGERED, SMALL_MODELS, TABLE1_ORDER, collapsed_id, training_id
+from quasar.models.mdp_io import load_ground_truth, load_mdp
+from quasar.runs.paths import REPO_ROOT
 
 MDPS = REPO_ROOT / "models" / "built"
 
@@ -92,7 +92,7 @@ def test_stored_q_star_is_a_bellman_fixed_point(mdp_id):
 
 def test_rebuild_matches_committed(tmp_path, monkeypatch):
     pytest.importorskip("stormpy")
-    from quasar.build import build_from_storm
+    from quasar.models.build import build_from_storm
 
     monkeypatch.setenv("QUASAR_MDP_ROOT", str(tmp_path))
     for name in ("ij.3", "pacman", "ec_toy"):

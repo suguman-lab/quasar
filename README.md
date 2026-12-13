@@ -58,16 +58,16 @@ a cluster.
 | `tests/` | `pytest` |
 | `env/` | the simulator shared with the Staged-PAC baseline (git submodule) |
 
-The files of `quasar/` worth knowing:
+The package is split by purpose; [quasar/README.md](quasar/README.md) says what to
+look for in each part:
 
-| File | What it does |
+| Subfolder | Contents |
 |---|---|
-| `learner.py` | Algorithm 1: Quasar-Naive (forward updates) and Quasar-BR (backward replay) |
-| `runner.py`, `config.py` | run one configuration and save its checkpoints |
-| `storm.py` | everything computed by Storm: the model, the optimal values, the maximal end components |
-| `quotient.py`, `build.py` | the MEC quotient and the script that writes `models/built/` |
-| `greedy_values.py`, `metrics.py` | the errors and the exact value of the greedy policy |
-| `figures.py`, `report.py` | the paper's figures and tables |
+| `quasar/core/` | the algorithm: `learner.py` is Algorithm 1 |
+| `quasar/models/` | building the benchmark models with Storm, and the MEC quotient |
+| `quasar/runs/` | running one configuration and saving it |
+| `quasar/evaluation/` | errors against the optimal values, value of the greedy policy |
+| `quasar/paper/` | the paper's tables and figures |
 
 ## Benchmark models
 
@@ -82,7 +82,7 @@ The built models are committed, so Storm is needed only to rebuild them:
 
 ```bash
 pip install -e ".[build]"
-python -m quasar.build
+python -m quasar.models.build
 ```
 
 ## Baseline

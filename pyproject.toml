@@ -13,10 +13,10 @@ dependencies = [
     "pandas",
     "pyarrow",
     "matplotlib",
-    "seaborn",  # quasar.plotstyle uses its 'mako' colormap
+    "seaborn",  # quasar.paper.plotstyle uses its 'mako' colormap
     "networkx",
-    "scipy",  # exact policy evaluation in quasar.greedy_values
-    "tqdm",  # imported by the env submodule's JANI converter via quasar.build
+    "scipy",  # exact policy evaluation in quasar.evaluation.greedy_values
+    "tqdm",  # imported by the env submodule's JANI converter via quasar.models.build
 ]
 
 [project.optional-dependencies]
@@ -25,7 +25,7 @@ test = [
     "pytest",
     "stormpy>=2.0",  # lets the tests rebuild a model and compare it with the committed one
 ]
-# Rebuilding models/built/ from the sources (`python -m quasar.build`) needs Storm;
+# Rebuilding models/built/ from the sources (`python -m quasar.models.build`) needs Storm;
 # the built models are committed, so training and the figures do not. stormpy has wheels for Python >= 3.11.
 build = [
     "stormpy>=2.0",
@@ -34,7 +34,7 @@ build = [
 # The user-authored packages. The upstream benchmark code is NOT packaged here — it
 # lives in the pinned `env/` git submodule and is put on sys.path at import time
 # (see each package's __init__.py and conftest.py).
-packages = ["quasar"]
+packages = ["quasar", "quasar.core", "quasar.models", "quasar.runs", "quasar.evaluation", "quasar.paper"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

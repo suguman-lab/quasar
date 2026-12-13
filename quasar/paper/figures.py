@@ -1,9 +1,9 @@
 """Every figure of the paper, one PDF per panel, from ``results/main/`` and ``results/no_quotient/``.
 
-    python -m quasar.figures --out results/figures
+    python -m quasar.paper.figures --out results/figures
 
 Inputs (all committed): ``results/<benchmark>/<algorithm>_seed<k>/metrics.parquet`` and
-``results/greedy_values.csv`` (written by ``quasar.greedy_values`` from the Q-table
+``results/greedy_values.csv`` (written by ``quasar.evaluation.greedy_values`` from the Q-table
 checkpoints; it holds both the estimate ``V_t(s0) = max_a Q_t(s0, a)`` and the exact
 value ``V^{pi_t}(s0)`` of the greedy policy with lowest-index tie-breaking).
 
@@ -29,10 +29,10 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 
-from quasar.plotstyle import PALETTE, serif_title, use_magazine_style  # noqa: E402
-from quasar.benchmarks import DAGGERED, TABLE1_ORDER  # noqa: E402
+from quasar.paper.plotstyle import PALETTE, serif_title, use_magazine_style  # noqa: E402
+from quasar.models.benchmarks import DAGGERED, TABLE1_ORDER  # noqa: E402
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(__file__).resolve().parents[2]
 COLORS = {"quasar-br": PALETTE[2], "quasar-naive": PALETTE[1], "staged-pac": PALETTE[0], "rule": PALETTE[6]}
 LABELS = {"quasar-br": "QUASAR-BR", "quasar-naive": "QUASAR-NAIVE"}
 PANEL = (4.5, 11 / 3)  # one cell of the paper's 3x3 grid

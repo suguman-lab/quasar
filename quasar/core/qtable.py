@@ -9,7 +9,7 @@ used to be reimplemented at every call site (runner, metrics). ``QIndex`` concen
 it behind a tiny interface so the indexing invariant -- "array axis order matches the
 stored index" -- lives and is tested in exactly one place.
 
-Dependency-light (stdlib + numpy) on purpose, like :mod:`quasar.paths`, so analysis
+Dependency-light (stdlib + numpy) on purpose, like :mod:`quasar.runs.paths`, so analysis
 code can build dense arrays without importing the simulation stack.
 """
 
@@ -28,7 +28,7 @@ class QIndex:
     ``state_index[i]`` is the state on axis 0 row ``i``; ``action_index[j]`` is the
     action on axis 1 column ``j``. The hash from these orderings is the source of
     truth for ``checkpoints.npz`` and ``q_star.npz`` -- pass the *same* orderings
-    that :func:`quasar.mdp_io.load_mdp` returns.
+    that :func:`quasar.models.mdp_io.load_mdp` returns.
     """
 
     state_index: List[Hashable]

@@ -89,7 +89,7 @@ class ExperimentConfig:
 @dataclass(frozen=True)
 class MDPRef:
     #: The benchmark's paper name, e.g. ``"rabin.3"`` or ``"csma__collapsed"``
-    #: (see :mod:`quasar.benchmarks`). Runs archived before the tier taxonomy
+    #: (see :mod:`quasar.models.benchmarks`). Runs archived before the tier taxonomy
     #: was removed carry ids of the form ``tier3_rabin_3_v1``; those bundles are
     #: immutable and :func:`from_dict` still reads them.
     id: str

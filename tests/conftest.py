@@ -21,7 +21,7 @@ def escapable_ec_mdp(k: int = 2, p: float = 0.3, q: float = 0.3):
     claim about the component's common value is a real assertion here rather
     than an artifact of everything sitting at 0 or 1.
 
-    Returns ``(mdp, gen_config, mdp_id)``, the triple ``quasar.build.build_one``
+    Returns ``(mdp, gen_config, mdp_id)``, the triple ``quasar.models.build.build_one``
     consumes. This shape used to be a generator module; the nine JANI benchmarks
     are the only models the repo builds now (ADR 0008), so it lives here as a
     test fixture -- small enough that its end-component structure is legible at
@@ -84,7 +84,7 @@ def built_escapable_ec(tmp_path, monkeypatch):
     monkeypatch.setenv("QUASAR_MDP_ROOT", str(tmp_path / "mdps"))
     monkeypatch.setenv("QUASAR_RUNS_ROOT", str(tmp_path / "runs"))
 
-    from quasar.build import build_one
+    from quasar.models.build import build_one
 
     mdp, gen_config, mdp_id = escapable_ec_mdp(k=2, p=0.3, q=0.3)
     build_one(mdp, gen_config, mdp_id)

@@ -11,7 +11,7 @@ import numpy as np
 from mdp import MDP
 from mdp_simulator import MDPSimulator
 
-from quasar.config import (
+from quasar.core.config import (
     AlgoConfig,
     EpsScheduleConfig,
     ExperimentConfig,
@@ -19,7 +19,7 @@ from quasar.config import (
     RunConfig,
     StepSizeConfig,
 )
-from quasar.learner import run_quasar, build_log_spaced_checkpoints
+from quasar.core.learner import run_quasar, build_log_spaced_checkpoints
 
 
 def _three_state_chain() -> MDPSimulator:

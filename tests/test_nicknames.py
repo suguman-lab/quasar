@@ -1,6 +1,6 @@
 """The {nickname}_{run_id} folder contract round-trips through one module."""
 
-from quasar.nicknames import nicknamed_run_id, run_id_from_folder
+from quasar.runs.nicknames import nicknamed_run_id, run_id_from_folder
 
 
 def test_round_trip_encode_then_decode():
@@ -16,7 +16,7 @@ def test_hash_only_folder_passthrough():
 
 
 def test_resolve_run_path_matches_both_layouts(tmp_path, monkeypatch):
-    import quasar.paths as paths
+    import quasar.runs.paths as paths
 
     monkeypatch.setenv("QUASAR_RUNS_ROOT", str(tmp_path))
     h = "0112c866eb51d018"
