@@ -70,6 +70,9 @@ def use_magazine_style() -> list[str]:
             "legend.frameon": False,
             "legend.fontsize": 8,
             "figure.dpi": 110,
+            # TrueType, not Type 3: publishers (AAAI among them) reject Type 3 fonts.
+            "pdf.fonttype": 42,
+            "ps.fonttype": 42,
         }
     )
     return PALETTE
